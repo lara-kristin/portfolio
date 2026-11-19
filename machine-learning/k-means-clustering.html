@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>K-Means Clustering | Lara Koller</title>
+
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 6
+            </p>
+
+            <h1>K-Means Clustering</h1>
+
+            <p>
+                Applying K-Means clustering to the Iris, Wine and WeatherAUS datasets.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    This seminar activity explored K-Means clustering using three different
+                    datasets. The tasks involved preparing data for distance-based clustering,
+                    experimenting with different values of K, using elbow and silhouette
+                    methods to assess cluster structure, visualising the resulting clusters,
+                    and comparing clusters with known labels where these were available.
+                </p>
+
+                <p>
+                    I completed all three seminar tasks: clustering the labelled Iris and
+                    Wine datasets and exploring cluster structures in the larger, unlabelled
+                    WeatherAUS dataset.
+                </p>
+
+            </section>
+
+            <!-- Task A -->
+            <section class="content-section">
+
+                <h2>Task A: Iris Dataset</h2>
+
+                <p>
+                    The species label was removed before clustering and retained only for
+                    comparison afterwards. The four numerical flower measurements were
+                    standardised so that each feature contributed comparably to the
+                    Euclidean-distance calculation.
+                </p>
+
+                <p>
+                    The elbow and silhouette analyses suggested that the data naturally
+                    separates most strongly into two groups. The highest silhouette score
+                    was obtained at K = 2 (0.580), compared with 0.459 at the required
+                    K = 3.
+                </p>
+
+                <p>
+                    When K = 3 was used, the resulting clusters matched the true species
+                    labels for 83.3% of the flowers, with an Adjusted Rand Index of 0.620.
+                    Setosa was separated perfectly, while versicolor and virginica showed
+                    substantial overlap.
+                </p>
+
+                <p>
+                    This demonstrated that the number of known classes does not necessarily
+                    correspond to the strongest natural clustering structure. K-Means can
+                    identify meaningful patterns without labels, but overlapping classes
+                    cannot always be reproduced accurately.
+                </p>
+
+            </section>
+
+            <!-- Task B -->
+            <section class="content-section">
+
+                <h2>Task B: Wine Dataset</h2>
+
+                <p>
+                    The wine type was retained as the comparison label and excluded from
+                    the clustering features. The remaining 13 chemical measurements had
+                    very different numerical scales, making standardisation particularly
+                    important before applying K-Means.
+                </p>
+
+                <p>
+                    In this dataset, both the elbow method and silhouette analysis supported
+                    K = 3. The silhouette score was highest at K = 3 (0.285), corresponding
+                    to the three known wine types.
+                </p>
+
+                <p>
+                    The scaled K-Means solution matched the true wine types for 96.6% of
+                    observations, with an Adjusted Rand Index of 0.897. Types 1 and 3 were
+                    clustered perfectly, while six Type 2 wines were assigned to other
+                    clusters.
+                </p>
+
+                <p>
+                    The importance of feature scaling became especially clear when the same
+                    clustering procedure was repeated without standardisation. The match
+                    with the true classes fell from 96.6% to 70.2%, while the Adjusted Rand
+                    Index fell from 0.897 to 0.371. Large-valued features such as Proline
+                    otherwise dominated the Euclidean-distance calculation.
+                </p>
+
+            </section>
+
+            <!-- Task C -->
+            <section class="content-section">
+
+                <h2>Task C: WeatherAUS Dataset</h2>
+
+                <p>
+                    The WeatherAUS dataset presented a different challenge because it was
+                    much larger, contained missing values and did not provide class labels
+                    against which the clusters could be evaluated directly. The textual
+                    RainToday and RainTomorrow variables were removed and rows containing
+                    missing values were excluded. This retained 120,381 of the original
+                    145,460 observations, or 82.8% of the data.
+                </p>
+
+                <p>
+                    K values from 2 to 6 were explored. There was no clear elbow, and the
+                    silhouette scores were relatively low, with the highest values at
+                    K = 2 (0.237) and K = 3 (0.228). This indicated that the weather data
+                    does not naturally form strongly separated clusters.
+                </p>
+
+                <p>
+                    At K = 3, the clusters could nevertheless be interpreted as broadly
+                    representing hot and dry, windy and wet, and cool and calm weather
+                    conditions. These patterns remained relatively stable as K increased,
+                    although from K = 5 a small heavy-rain cluster appeared, illustrating
+                    the sensitivity of K-Means to unusual or extreme observations.
+                </p>
+
+                <p>
+                    Because there were no true class labels, the clusters could not be
+                    evaluated using classification-style accuracy. Their usefulness instead
+                    depended on statistical separation and whether the resulting patterns
+                    were interpretable.
+                </p>
+
+            </section>
+
+            <!-- Comparative Learning -->
+            <section class="content-section">
+
+                <h2>Comparative Learning</h2>
+
+                <p>
+                    Comparing the three datasets showed that the performance and usefulness
+                    of K-Means depends heavily on the structure and preparation of the data.
+                    The Wine data contained three relatively distinct groups and produced
+                    clusters that closely matched the known classes. In contrast, the Iris
+                    data contained overlapping species, while the WeatherAUS data represented
+                    continuous and complex real-world conditions without clearly separated
+                    classes.
+                </p>
+
+                <p>
+                    The exercises also reinforced the importance of feature scaling for
+                    distance-based algorithms. The Wine analysis provided particularly clear
+                    evidence of this, as clustering performance deteriorated substantially
+                    when the original feature scales were retained.
+                </p>
+
+            </section>
+
+            <!-- Reflection -->
+            <section class="content-section">
+
+                <h2>Reflection</h2>
+
+                <p>
+                    This activity changed how I interpret clustering results. Choosing K is
+                    not simply a matter of recovering the number of categories that already
+                    exist in a labelled dataset. The Iris exercise showed that the strongest
+                    natural grouping may differ from the known class structure, while the
+                    WeatherAUS exercise showed that an unlabelled dataset may not have one
+                    objectively correct number of clusters at all.
+                </p>
+
+                <p>
+                    Data preparation also directly shaped the results. Scaling substantially
+                    improved the Wine clustering, while the WeatherAUS analysis required
+                    removing more than 17% of observations because of missing values.
+                    Although complete-case deletion made K-Means possible, it also raises a
+                    representational question: if missing values are not distributed
+                    randomly, the retained observations may not represent the original
+                    dataset equally well. I would therefore examine the pattern and causes
+                    of missingness before treating the resulting clusters as representative
+                    of the wider data.
+                </p>
+
+                <p>
+                    Overall, the activity demonstrated that clustering quality cannot be
+                    judged from the algorithm alone. Feature selection, scaling, missing-data
+                    handling, choice of K and the interpretation of the resulting groups all
+                    contribute to whether a clustering solution is meaningful.
+                </p>
+
+            </section>
+
+            <!-- Evidence -->
+            <section class="content-section">
+
+                <h2>Evidence</h2>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_06_Seminar_TaskA_Iris_KMeans.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Task A – Iris Notebook →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_06_Seminar_TaskB_Wine_KMeans.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Task B – Wine Notebook →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_06_Seminar_TaskC_WeatherAUS_KMeans.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Task C – WeatherAUS Notebook →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="data/Unit_06_iris.csv"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Iris Dataset →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="data/Unit_06_wine.csv"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Wine Dataset →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="data/Unit_06_weatherAUS.csv"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open WeatherAUS Dataset →
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
