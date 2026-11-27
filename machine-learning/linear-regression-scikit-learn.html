@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Linear Regression with Scikit-Learn | Lara Koller</title>
+
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 4
+            </p>
+
+            <h1>Linear Regression with Scikit-Learn</h1>
+
+            <p>
+                Investigating the relationship between population and GDP per capita
+                through correlation analysis and linear regression.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    This seminar activity applied correlation and linear regression techniques
+                    to global population and GDP data. The datasets first required substantial
+                    preprocessing before mean population and mean GDP per capita could be
+                    calculated for each country.
+                </p>
+
+                <p>
+                    Task A investigated whether mean population and mean GDP per capita were
+                    correlated. Task B then used Scikit-Learn to train and evaluate a simple
+                    linear regression model using population as the independent variable and
+                    GDP per capita as the dependent variable.
+                </p>
+
+            </section>
+
+            <!-- Data Preparation -->
+            <section class="content-section">
+
+                <h2>Data Preparation</h2>
+
+                <p>
+                    The two source datasets differed in structure and coverage. The GDP data
+                    contained 266 rows and extended to 2020, while the population data
+                    contained 272 rows and extended to 2021. Population values also included
+                    non-numeric missing-value markers that first had to be converted before
+                    numerical analysis was possible.
+                </p>
+
+                <p>
+                    Regional aggregates, income groups and other entries that did not
+                    represent individual countries or territories were removed. A duplicate
+                    Aruba record was also identified and resolved. After cleaning, both
+                    datasets contained the same 217 country codes and could be matched
+                    reliably.
+                </p>
+
+                <p>
+                    GDP per capita was calculated for each available year between 2001 and
+                    2020. Countries were retained only if at least ten years of usable
+                    GDP-per-capita data were available. This removed nine countries and
+                    territories and produced a final dataset of 208 observations.
+                </p>
+
+            </section>
+
+            <!-- Task A -->
+            <section class="content-section">
+
+                <h2>Task A: Correlation</h2>
+
+                <p>
+                    The scatter plot showed no clear linear relationship between mean
+                    population and mean GDP per capita. Pearson's correlation coefficient
+                    was -0.067 with a p-value of 0.336 (n = 208).
+                </p>
+
+                <p>
+                    Because the coefficient was very close to zero and the p-value was well
+                    above 0.05, the analysis provided no evidence of a statistically
+                    significant linear relationship between the two variables.
+                </p>
+
+                <p>
+                    The data also contained substantial outliers. China and India had very
+                    large populations and relatively low GDP per capita, while small states
+                    such as Monaco and Liechtenstein had some of the highest GDP-per-capita
+                    values. These observations demonstrated why the scatter plot and the
+                    limitations of Pearson correlation needed to be considered alongside the
+                    coefficient itself.
+                </p>
+
+            </section>
+
+            <!-- Task B -->
+            <section class="content-section">
+
+                <h2>Task B: Linear Regression</h2>
+
+                <p>
+                    The 208 countries were split into training and test sets using a fixed
+                    random seed. A Scikit-Learn linear regression model was then trained with
+                    mean population as the predictor and mean GDP per capita as the target.
+                </p>
+
+                <p>
+                    The resulting model learned the relationship:
+                    GDP per capita = 14,934 − 0.0000111 × population.
+                    The regression line was almost flat relative to the variation in the data,
+                    supporting the weak relationship identified during the correlation
+                    analysis.
+                </p>
+
+                <p>
+                    Model performance was poor. The training R² was 0.003, meaning population
+                    explained only around 0.3% of the variation in GDP per capita. Test R²
+                    was -0.016, indicating that the model performed slightly worse than
+                    simply predicting the mean. The mean absolute error was approximately
+                    $18,200.
+                </p>
+
+                <p>
+                    The limitations of the model were also visible in individual predictions.
+                    For China, for example, the fitted linear model produced a slightly
+                    negative GDP-per-capita prediction, which is not economically meaningful.
+                    Population alone was therefore not a suitable predictor of GDP per capita.
+                </p>
+
+            </section>
+
+            <!-- Reflection -->
+            <section class="content-section">
+
+                <h2>Reflection</h2>
+
+                <p>
+                    This activity reinforced that model fitting should follow, rather than
+                    replace, careful exploratory analysis. The near-zero correlation already
+                    suggested that population would be a weak predictor, and the regression
+                    results confirmed this through the very low R² values and high prediction
+                    error.
+                </p>
+
+                <p>
+                    It also showed that a technically valid regression model can still be
+                    practically unsuitable. Scikit-Learn successfully fitted a line to the
+                    data, but that did not make the underlying relationship useful for
+                    prediction. Evaluating the model therefore required considering both
+                    numerical performance measures and whether its predictions were
+                    meaningful in the real-world context.
+                </p>
+
+                <p>
+                    Data preparation also raised a representation issue. Missing data was
+                    concentrated in particular countries and territories rather than being
+                    distributed randomly. The ten-year inclusion rule removed countries
+                    including Somalia, South Sudan and North Korea, meaning that some poorer
+                    countries became underrepresented. This demonstrated how apparently
+                    reasonable preprocessing decisions can influence which populations are
+                    represented in a machine learning analysis.
+                </p>
+
+            </section>
+
+            <!-- Limitations -->
+            <section class="content-section">
+
+                <h2>Limitations</h2>
+
+                <p>
+                    GDP data covered 2001–2020 while population data extended to 2021, so the
+                    averaging periods were not identical. Nine countries and territories
+                    were excluded because they did not meet the minimum data requirement,
+                    and extreme observations could influence both correlation and regression.
+                    The analysis also examined only a simple linear relationship using a
+                    single predictor, while economic outcomes such as GDP per capita are
+                    influenced by many interacting factors.
+                </p>
+
+            </section>
+
+            <!-- Evidence -->
+            <section class="content-section">
+
+                <h2>Evidence</h2>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_04_Seminar_Population_GDP.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Completed Jupyter Notebook →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="data/Unit_04_Global_GDP.csv"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Global GDP Dataset →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="data/Unit_04_Global_Population.csv"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Global Population Dataset →
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

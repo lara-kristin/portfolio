@@ -625,6 +625,72 @@ main {
 }
 
 
+/* Activity and Results Tables */
+
+.table-wrapper {
+    width: 100%;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.activity-table,
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+.activity-table th,
+.activity-table td,
+.results-table th,
+.results-table td {
+    padding: 15px 16px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.activity-table th:last-child,
+.activity-table td:last-child,
+.results-table th:last-child,
+.results-table td:last-child {
+    border-right: 0;
+}
+
+.activity-table tbody tr:last-child td,
+.results-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.activity-table th,
+.results-table th {
+    background: var(--primary-dark);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.activity-table tbody tr:nth-child(even),
+.results-table tbody tr:nth-child(even) {
+    background: var(--surface-muted);
+}
+
+.activity-table tbody tr:hover,
+.results-table tbody tr:hover {
+    background: var(--primary-light);
+}
+
+.results-table td:nth-child(2) {
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+
 /* Footer */
 
 .site-footer {
@@ -717,7 +783,11 @@ main {
     }
 
     .pdp-table th,
-    .pdp-table td {
+    .pdp-table td,
+    .activity-table th,
+    .activity-table td,
+    .results-table th,
+    .results-table td {
         padding: 13px;
     }
 

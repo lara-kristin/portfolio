@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Jaccard Distance | Lara Koller</title>
+
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 5
+            </p>
+
+            <h1>Jaccard Distance</h1>
+
+            <p>
+                Exploring similarity between pathological test results using
+                asymmetric binary attributes.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    This activity involved calculating Jaccard distance for three
+                    individuals based on fever, cough and four pathological test results.
+                    The aim was to compare the similarity of the pairs Jack and Mary,
+                    Jack and Jim, and Jim and Mary.
+                </p>
+
+                <p>
+                    Because Jaccard distance is suited to asymmetric binary attributes,
+                    the data first had to be interpreted and coded appropriately before
+                    the pairwise distances could be calculated.
+                </p>
+
+            </section>
+
+            <!-- Original Data -->
+            <section class="content-section">
+
+                <h2>Original Data</h2>
+
+                <p>
+                    The activity provided the following pathological test results:
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="activity-table">
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Fever</th>
+                                <th>Cough</th>
+                                <th>Test-1</th>
+                                <th>Test-2</th>
+                                <th>Test-3</th>
+                                <th>Test-4</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Jack</td>
+                                <td>M</td>
+                                <td>Y</td>
+                                <td>N</td>
+                                <td>P</td>
+                                <td>N</td>
+                                <td>N</td>
+                                <td>A</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mary</td>
+                                <td>F</td>
+                                <td>Y</td>
+                                <td>N</td>
+                                <td>P</td>
+                                <td>A</td>
+                                <td>P</td>
+                                <td>N</td>
+                            </tr>
+
+                            <tr>
+                                <td>Jim</td>
+                                <td>M</td>
+                                <td>Y</td>
+                                <td>P</td>
+                                <td>N</td>
+                                <td>N</td>
+                                <td>N</td>
+                                <td>A</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Data Preparation -->
+            <section class="content-section">
+
+                <h2>Data Preparation</h2>
+
+                <p>
+                    Gender was excluded because it is a symmetric attribute: male and
+                    female are equally informative categories and do not represent the
+                    presence or absence of a condition.
+                </p>
+
+                <p>
+                    Fever, cough and Test-1 to Test-4 were treated as asymmetric binary
+                    attributes, where a positive finding was considered the meaningful
+                    outcome. Y and P were therefore coded as 1, while N was coded as 0.
+                </p>
+
+                <p>
+                    The value “A” was not defined in the task. I therefore stated the
+                    assumption that it represented absence or a result that was not
+                    detected and coded it as 0. Making this assumption explicit was
+                    important because a different interpretation would change the
+                    calculated distances.
+                </p>
+
+            </section>
+
+            <!-- Calculations -->
+            <section class="content-section">
+
+                <h2>Calculations</h2>
+
+                <p>
+                    Jaccard distance considers attributes that are positive for both
+                    individuals, positive only for the first individual, or positive only
+                    for the second. Shared negative values are excluded because joint
+                    absence provides little information when working with asymmetric
+                    binary attributes.
+                </p>
+
+                <h3>Jack and Mary</h3>
+
+                <p>
+                    Jack and Mary shared two positive findings: Fever and Test-1.
+                    There were no positive findings unique to Jack, while Test-3 was
+                    positive only for Mary.
+                </p>
+
+                <p>
+                    Their Jaccard distance was therefore <strong>0.33</strong>.
+                </p>
+
+                <h3>Jack and Jim</h3>
+
+                <p>
+                    Jack and Jim shared one positive finding: Fever. Test-1 was positive
+                    only for Jack, while Cough was positive only for Jim.
+                </p>
+
+                <p>
+                    Their Jaccard distance was <strong>0.67</strong>.
+                </p>
+
+                <h3>Jim and Mary</h3>
+
+                <p>
+                    Jim and Mary shared one positive finding: Fever. Cough was positive
+                    only for Jim, while Test-1 and Test-3 were positive only for Mary.
+                </p>
+
+                <p>
+                    Their Jaccard distance was <strong>0.75</strong>.
+                </p>
+
+            </section>
+
+            <!-- Results -->
+            <section class="content-section">
+
+                <h2>Results</h2>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Pair</th>
+                                <th>Jaccard Distance</th>
+                                <th>Interpretation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Jack and Mary</td>
+                                <td>0.33</td>
+                                <td>Most similar pair</td>
+                            </tr>
+
+                            <tr>
+                                <td>Jack and Jim</td>
+                                <td>0.67</td>
+                                <td>More dissimilar</td>
+                            </tr>
+
+                            <tr>
+                                <td>Jim and Mary</td>
+                                <td>0.75</td>
+                                <td>Least similar pair</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Jack and Mary were therefore the most similar pair according to the
+                    selected attributes, while Jim and Mary were the least similar.
+                </p>
+
+            </section>
+
+            <!-- Reflection -->
+            <section class="content-section">
+
+                <h2>Reflection</h2>
+
+                <p>
+                    The activity showed that similarity measures are not neutral choices.
+                    The table contains different types of attributes, and applying one
+                    measure indiscriminately would produce a different interpretation.
+                </p>
+
+                <p>
+                    For example, if every shared value were treated as a match, including
+                    negative results and gender, Jack and Jim would appear to be the most
+                    similar pair. However, most of those matches would represent shared
+                    absence rather than shared positive clinical findings. Treating the
+                    symptoms and tests as asymmetric binary attributes therefore produced
+                    a more meaningful comparison for this task.
+                </p>
+
+                <p>
+                    The undefined value “A” also demonstrated how data definitions affect
+                    analytical results. If it represented a positive state rather than
+                    absence, the calculated distances would change. This reinforced the
+                    importance of documenting assumptions before applying a similarity
+                    measure.
+                </p>
+
+                <p>
+                    The very small sample is another limitation. Three individuals and
+                    six clinical attributes are sufficient for demonstrating the method,
+                    but they cannot support meaningful conclusions about real patient
+                    populations.
+                </p>
+
+            </section>
+
+            <!-- Ethical and Professional Considerations -->
+            <section class="content-section">
+
+                <h2>Ethical &amp; Professional Considerations</h2>
+
+                <p>
+                    The example also raises issues around sensitive health information,
+                    fairness and professional responsibility. In a real application,
+                    medical test results would require appropriate privacy safeguards,
+                    data minimisation and careful control over how the information is used.
+                </p>
+
+                <p>
+                    Attribute selection can also influence fairness. Including gender in
+                    the similarity calculation could group patients partly according to
+                    sex rather than the clinical findings relevant to the task. Deciding
+                    whether an attribute belongs in an analysis is therefore both a
+                    methodological and an ethical decision.
+                </p>
+
+                <p>
+                    Similarity scores should also not be treated as diagnostic conclusions.
+                    If such measures were used to support diagnosis or treatment decisions,
+                    an unsuitable metric or poorly justified coding assumption could lead
+                    to inappropriate patient groupings. Results should therefore support,
+                    rather than replace, professional clinical judgement.
+                </p>
+
+                <p>
+                    A responsible machine learning practitioner should document the chosen
+                    similarity measure, excluded attributes and coding assumptions so that
+                    others can review, reproduce and challenge the analysis.
+                </p>
+
+            </section>
+
+            <!-- Evidence -->
+            <section class="content-section">
+
+                <h2>Evidence</h2>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="documents/Unit_05_Jaccard_Distance.docx"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Completed Jaccard Distance Activity →
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

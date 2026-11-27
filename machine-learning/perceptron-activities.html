@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Perceptron Activities | Lara Koller</title>
+
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 7
+            </p>
+
+            <h1>Perceptron Activities</h1>
+
+            <p>
+                Exploring simple perceptrons, supervised learning and multi-layer
+                neural networks through three guided Python activities.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    This Unit 7 activity involved working through three provided Jupyter
+                    notebooks covering increasingly complex perceptron models. The exercises
+                    progressed from a single perceptron with a step activation function,
+                    through training a perceptron to reproduce the AND logical operator,
+                    to a multi-layer neural network capable of modelling the non-linearly
+                    separable XOR problem.
+                </p>
+
+            </section>
+
+            <!-- Exercise 1 -->
+            <section class="content-section">
+
+                <h2>Exercise 1: Simple Perceptron</h2>
+
+                <p>
+                    The first exercise demonstrated the basic operation of a perceptron
+                    using NumPy arrays, a weighted sum and a step activation function.
+                    With inputs [45, 25] and weights [0.7, 0.1], the weighted sum was
+                    34 and the perceptron returned an output of 1.
+                </p>
+
+                <p>
+                    Changing the weights to [-0.7, 0.1] changed the weighted sum to -29
+                    and the output to 0. This provided a simple demonstration of how the
+                    weights determine whether the combined input crosses the activation
+                    threshold and therefore changes the perceptron's classification.
+                </p>
+
+            </section>
+
+            <!-- Exercise 2 -->
+            <section class="content-section">
+
+                <h2>Exercise 2: AND Operator</h2>
+
+                <p>
+                    The second exercise introduced learning. The perceptron was trained
+                    using the four possible binary input combinations of the AND operator
+                    and their expected outputs. Training began with weights of zero and
+                    used a learning rate of 0.1.
+                </p>
+
+                <p>
+                    Whenever a prediction was incorrect, the weights were updated. Training
+                    continued until the total error reached zero, producing final weights
+                    of [0.5, 0.5]. The trained perceptron then correctly classified all four
+                    AND combinations: only [1, 1] produced an output of 1.
+                </p>
+
+                <p>
+                    This exercise showed how a perceptron can learn a decision boundary
+                    rather than relying on manually selected weights. It also illustrated
+                    why a very small artificial dataset can be trained until zero error,
+                    whereas real-world machine learning usually requires a predefined
+                    number of epochs and evaluation on unseen data.
+                </p>
+
+            </section>
+
+            <!-- Exercise 3 -->
+            <section class="content-section">
+
+                <h2>Exercise 3: Multi-Layer Perceptron</h2>
+
+                <p>
+                    The final exercise extended the model to a multi-layer neural network
+                    using a sigmoid activation function. The network contained an input
+                    layer, a hidden layer and an output layer, and used forward propagation
+                    and backpropagation to update the weights.
+                </p>
+
+                <p>
+                    The network was trained on the XOR logical operator, where the desired
+                    outputs were [0, 1, 1, 0]. This problem cannot be represented by the
+                    single linear decision boundary used by a basic perceptron.
+                </p>
+
+                <p>
+                    During training, the error decreased substantially. With 400,000 epochs
+                    and a learning rate of 0.6, the network produced outputs of approximately
+                    0.011, 0.983, 0.981 and 0.022. Rounding these values reproduced the
+                    expected XOR outputs exactly.
+                </p>
+
+                <p>
+                    The exercise demonstrated how adding a hidden layer and a non-linear
+                    activation function enables a neural network to model relationships that
+                    a single perceptron cannot represent.
+                </p>
+
+            </section>
+
+            <!-- Reflection -->
+            <section class="content-section">
+
+                <h2>Reflection</h2>
+
+                <p>
+                    Working through the three exercises made the progression from a simple
+                    threshold model to a trainable neural network much clearer. The first
+                    activity showed how inputs and weights determine a perceptron's output,
+                    while the AND example demonstrated how those weights can instead be
+                    learned from labelled examples.
+                </p>
+
+                <p>
+                    The XOR activity was particularly useful because it exposed an important
+                    limitation of the single perceptron. Increasing the amount of training
+                    would not solve a problem that cannot be separated by one linear
+                    decision boundary. The change in model architecture, through the
+                    introduction of a hidden layer and non-linear activation, was what
+                    enabled the network to learn the relationship.
+                </p>
+
+                <p>
+                    The exercises also highlighted that successful performance on these
+                    small logical datasets should not be interpreted in the same way as
+                    performance on real-world data. The examples contain only four possible
+                    input combinations and can therefore be inspected completely, whereas
+                    larger datasets require careful choices around training duration,
+                    validation and generalisation to unseen observations.
+                </p>
+
+            </section>
+
+            <!-- Evidence -->
+            <section class="content-section">
+
+                <h2>Evidence</h2>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_07_Ex1_Simple_Perceptron.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Exercise 1 – Simple Perceptron Notebook →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_07_Ex2_Perceptron_AND_Operator.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Exercise 2 – AND Operator Notebook →
+                    </a>
+                </p>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_07_Ex3_Multi_Layer_Perceptron.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Exercise 3 – Multi-Layer Perceptron Notebook →
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
