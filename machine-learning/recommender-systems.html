@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Recommender Systems | Lara Koller</title>
+
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 8
+            </p>
+
+            <h1>Recommender Systems</h1>
+
+            <p>
+                Comparing recommendation models, examining explainability and trust,
+                and implementing collaborative filtering with matrix factorisation.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    This Unit 8 activity explored recommender systems from three
+                    complementary perspectives. The first task considered model selection
+                    by comparing conventional matrix factorisation with neural
+                    collaborative filtering. The second examined explainability and trust
+                    from an end-user and development-team perspective. The final task
+                    implemented and evaluated a movie recommender system using the
+                    MovieLens 100K dataset.
+                </p>
+
+                <p>
+                    Together, the tasks demonstrated that recommendation quality cannot
+                    be judged from predictive performance alone. Model complexity,
+                    computational cost, ranking quality, data sparsity, cold-start
+                    behaviour, popularity bias and the interpretability of recommendations
+                    all affect whether a recommender system is suitable for real-world use.
+                </p>
+
+            </section>
+
+            <!-- Task 1 -->
+            <section class="content-section">
+
+                <h2>Task 1: Model Comparison in Practice</h2>
+
+                <p>
+                    The first task considered model selection in recommender systems,
+                    drawing on Rendle <em>et al.</em> (2020). The paper revisits the assumption
+                    that neural collaborative filtering should outperform conventional
+                    matrix factorisation because neural networks can learn more complex
+                    user-item interaction functions.
+                </p>
+
+                <p>
+                    Matrix factorisation represents users and items using learned
+                    embeddings and calculates affinity using a predefined dot product.
+                    Neural approaches such as multilayer perceptrons and Neural Matrix
+                    Factorisation instead attempt to learn the interaction function
+                    itself.
+                </p>
+
+                <p>
+                    Rendle <em>et al.</em> (2020) compare these approaches using a common
+                    experimental framework, including the same datasets, data splits,
+                    loss functions, negative sampling strategy and evaluation protocol.
+                    Recommendation performance is assessed using Hit Ratio at 10
+                    (HR@10) and Normalised Discounted Cumulative Gain at 10
+                    (NDCG@10), which evaluate whether relevant items are retrieved and
+                    how highly they are ranked.
+                </p>
+
+                <h3>Model Trade-offs</h3>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Consideration</th>
+                                <th>Matrix Factorisation</th>
+                                <th>Neural Approaches</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Performance</td>
+                                <td>
+                                    A carefully optimised MF baseline can perform very
+                                    strongly and may outperform more complex neural models.
+                                </td>
+                                <td>
+                                    Greater theoretical expressiveness does not
+                                    automatically lead to better recommendation performance.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Data requirements</td>
+                                <td>
+                                    The similarity function is predefined, reducing the
+                                    amount that must be learned from the data.
+                                </td>
+                                <td>
+                                    Learning the interaction function can require substantial
+                                    training data and model capacity.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Interpretability</td>
+                                <td>
+                                    The dot-product scoring function is comparatively
+                                    transparent, although the latent dimensions remain
+                                    difficult to interpret.
+                                </td>
+                                <td>
+                                    Multiple non-linear layers make the scoring mechanism
+                                    more difficult to interpret.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Computational cost</td>
+                                <td>
+                                    Dot-product computation has complexity O(d) and supports
+                                    efficient large-scale item retrieval.
+                                </td>
+                                <td>
+                                    The evaluated MLP architecture has approximately O(d²)
+                                    complexity and greater computational requirements.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    My main conclusion was that additional model complexity should be
+                    justified by measurable benefits rather than assumed to be superior.
+                    A simpler model may be preferable when it provides comparable or
+                    better performance while requiring less data, computation and
+                    implementation complexity.
+                </p>
+
+                <p>
+                    This also reinforced the importance of strong baselines and transparent
+                    experimental reporting. Model comparisons are meaningful only when
+                    differences in datasets, evaluation procedures and optimisation are
+                    controlled sufficiently to support a fair comparison.
+                </p>
+
+            </section>
+
+            <!-- Task 2 -->
+            <section class="content-section">
+
+                <h2>Task 2: Explainability and Trust</h2>
+
+                <p>
+                    The second task considered recommender systems from the perspective
+                    of an end user. Movie recommender systems automate the prediction of
+                    user-item affinity and the selection and ranking of content based on
+                    historical interactions.
+                </p>
+
+                <p>
+                    Although users retain the final decision about what to watch, the
+                    recommender influences that decision by determining which items
+                    receive visibility. Understanding why particular items are recommended
+                    can therefore support more informed and autonomous decision-making.
+                </p>
+
+                <h3>Why Explainability Matters</h3>
+
+                <p>
+                    Explainability can support transparency, trustworthiness, user
+                    satisfaction and system debugging. Without meaningful explanations,
+                    users may struggle to determine whether recommendations genuinely
+                    reflect their preferences or primarily support commercial objectives,
+                    such as maximising engagement.
+                </p>
+
+                <p>
+                    Explainability may also help developers identify problematic model
+                    behaviour, including the disproportionate promotion of popular
+                    content. However, an explanation should support informed judgement
+                    rather than simply persuade users to accept a recommendation.
+                </p>
+
+                <h3>SHAP, LIME and User-Facing Explanations</h3>
+
+                <p>
+                    SHAP can attribute portions of an individual prediction to its input
+                    features, while LIME approximates a model locally using a simpler
+                    interpretable surrogate. Both techniques can provide insight into
+                    individual predictions, but their explanations need to be interpreted
+                    carefully.
+                </p>
+
+                <p>
+                    In embedding-based recommenders, latent dimensions do not necessarily
+                    correspond to concepts that are meaningful to users. Telling a user
+                    that a recommendation resulted from a particular latent dimension
+                    would therefore offer limited practical transparency.
+                </p>
+
+                <p>
+                    More useful user-facing explanations could instead highlight relevant
+                    previously watched movies or meaningful characteristics such as shared
+                    genres or themes, provided that these explanations faithfully reflect
+                    the actual behaviour of the model.
+                </p>
+
+                <h3>Development Team Perspective</h3>
+
+                <p>
+                    From a product-owner perspective, I would treat explainability as a
+                    system requirement alongside predictive performance. This would
+                    involve working with data scientists to evaluate explanation fidelity
+                    and possible biases, while collaborating with UX designers to make
+                    explanations understandable and actionable for users.
+                </p>
+
+                <p>
+                    I would prioritise justified trust rather than simply increasing
+                    recommendation acceptance. Explainability may improve transparency,
+                    but it cannot by itself guarantee fairness, reliability or responsible
+                    deployment.
+                </p>
+
+            </section>
+
+            <!-- Task 3 -->
+            <section class="content-section">
+
+                <h2>Task 3: Building a Recommender System</h2>
+
+                <p>
+                    The final task implemented a collaborative-filtering recommender
+                    system using the MovieLens 100K dataset. The dataset contained
+                    100,000 ratings from 943 users across 1,682 movies.
+                </p>
+
+                <p>
+                    The user-item matrix was highly sparse, with a sparsity of 0.937,
+                    meaning that approximately 93.7% of all possible user-movie rating
+                    combinations were absent. This illustrates one of the central
+                    challenges of recommender-system data: most users interact with only
+                    a very small proportion of the available catalogue.
+                </p>
+
+                <p>
+                    The data was split chronologically into 80,000 training observations,
+                    10,000 validation observations and 10,000 test observations. Using a
+                    time-aware split avoided allowing the model to learn from interactions
+                    that occurred after the observations on which it was evaluated.
+                </p>
+
+            </section>
+
+            <!-- Baselines -->
+            <section class="content-section">
+
+                <h2>Baselines and Matrix Factorisation</h2>
+
+                <p>
+                    Two simple baselines were evaluated before training matrix
+                    factorisation. The first predicted the global mean rating for every
+                    observation. The second incorporated user and item biases to account
+                    for differences in how generously individual users rate and how
+                    highly particular movies are rated overall.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Test RMSE</th>
+                                <th>Test MAE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Global mean baseline</td>
+                                <td>1.140</td>
+                                <td>0.969</td>
+                            </tr>
+
+                            <tr>
+                                <td>User + item bias baseline</td>
+                                <td>1.045</td>
+                                <td>0.848</td>
+                            </tr>
+
+                            <tr>
+                                <td>Matrix factorisation</td>
+                                <td>1.040</td>
+                                <td>0.836</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    The bias baseline substantially improved on the global mean model,
+                    demonstrating that user and item tendencies explain an important part
+                    of rating behaviour.
+                </p>
+
+                <p>
+                    Matrix factorisation achieved a test RMSE of approximately 1.040 and
+                    MAE of 0.836, only slightly outperforming the bias model. This was an
+                    important result because it showed that adding latent factors and
+                    substantially more model complexity produced only a small improvement
+                    over a much simpler baseline.
+                </p>
+
+            </section>
+
+            <!-- Overfitting -->
+            <section class="content-section">
+
+                <h2>Training Diagnostics and Overfitting</h2>
+
+                <p>
+                    Comparing training and validation error revealed clear signs of
+                    overfitting. Training RMSE decreased continuously from 0.955 after
+                    the first epoch to 0.546 after 30 epochs.
+                </p>
+
+                <p>
+                    Validation RMSE, however, reached its lowest value at approximately
+                    epoch 5 before gradually increasing again.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Epoch</th>
+                                <th>Training RMSE</th>
+                                <th>Validation RMSE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>1</td>
+                                <td>0.955</td>
+                                <td>1.039</td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td>0.891</td>
+                                <td>1.030</td>
+                            </tr>
+
+                            <tr>
+                                <td>10</td>
+                                <td>0.809</td>
+                                <td>1.032</td>
+                            </tr>
+
+                            <tr>
+                                <td>20</td>
+                                <td>0.634</td>
+                                <td>1.038</td>
+                            </tr>
+
+                            <tr>
+                                <td>30</td>
+                                <td>0.546</td>
+                                <td>1.043</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    The model therefore became increasingly successful at reproducing
+                    the training data while its performance on unseen validation data
+                    deteriorated. Early stopping at approximately five epochs would
+                    likely have produced a better generalising model.
+                </p>
+
+            </section>
+
+            <!-- Ranking -->
+            <section class="content-section">
+
+                <h2>Ranking Performance</h2>
+
+                <p>
+                    Rating-prediction error does not fully describe whether a recommender
+                    is useful. A recommendation system must also place relevant items near
+                    the top of the recommendation list, so the model was evaluated using
+                    ranking metrics at K = 10.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Precision@10</td>
+                                <td>0.142</td>
+                            </tr>
+
+                            <tr>
+                                <td>Recall@10</td>
+                                <td>0.051</td>
+                            </tr>
+
+                            <tr>
+                                <td>NDCG@10</td>
+                                <td>0.304</td>
+                            </tr>
+
+                            <tr>
+                                <td>Item coverage</td>
+                                <td>0.146</td>
+                            </tr>
+
+                            <tr>
+                                <td>Users evaluated</td>
+                                <td>153</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Item coverage was approximately 14.6%, meaning that only a relatively
+                    small proportion of the full catalogue appeared in the evaluated
+                    recommendations. This raised the question of whether the model was
+                    repeatedly favouring a comparatively narrow group of popular movies.
+                </p>
+
+            </section>
+
+            <!-- Diagnostics -->
+            <section class="content-section">
+
+                <h2>Cold-Start and Popularity Diagnostics</h2>
+
+                <p>
+                    Performance differed substantially depending on how much historical
+                    information was available for a user.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>User Group</th>
+                                <th>Test RMSE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Cold users: 1-10 training ratings</td>
+                                <td>1.237</td>
+                            </tr>
+
+                            <tr>
+                                <td>Warm users: 50+ training ratings</td>
+                                <td>1.010</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    The considerably higher error for cold users demonstrated the
+                    cold-start problem: when a user has supplied only a few ratings, the
+                    model has insufficient information from which to learn a stable
+                    preference representation.
+                </p>
+
+                <p>
+                    The recommended movies also had an average training-set popularity
+                    of approximately 160 ratings and a median of 148 ratings. Combined
+                    with the relatively low item coverage, this suggested that popular
+                    items were strongly represented in the recommendation lists.
+                </p>
+
+            </section>
+
+            <!-- SHAP -->
+            <section class="content-section">
+
+                <h2>Explaining Predictions with SHAP</h2>
+
+                <p>
+                    Matrix factorisation does not naturally expose human-readable
+                    features such as genre or director. Its predictions are constructed
+                    from user bias, item bias and interactions between latent user and
+                    movie vectors.
+                </p>
+
+                <p>
+                    To make these predictions more inspectable, a Ridge regression
+                    surrogate model was trained to reproduce the matrix-factorisation
+                    outputs. The surrogate achieved an RMSE of approximately 0.0027
+                    against the original model, indicating very high fidelity for the
+                    sampled predictions.
+                </p>
+
+                <p>
+                    SHAP was then applied to this surrogate to examine the contribution
+                    of user bias, item bias and the latent interaction terms.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Star Wars (1977)</th>
+                                <th>Children of the Corn: The Gathering (1996)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>MF prediction</td>
+                                <td>4.46</td>
+                                <td>1.74</td>
+                            </tr>
+
+                            <tr>
+                                <td>Item bias</td>
+                                <td>+0.75</td>
+                                <td>-1.80</td>
+                            </tr>
+
+                            <tr>
+                                <td>User bias</td>
+                                <td>+0.16</td>
+                                <td>+0.16</td>
+                            </tr>
+
+                            <tr>
+                                <td>Ratings in training data</td>
+                                <td>473</td>
+                                <td>17</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    For user 90, the model predicted approximately 4.46 stars for
+                    <em>Star Wars</em>. The explanation was dominated by a positive item
+                    bias of around +0.75, while the user's rating tendency contributed
+                    approximately +0.16.
+                </p>
+
+                <p>
+                    The model's lowest prediction for the same user was approximately
+                    1.74 stars for <em>Children of the Corn: The Gathering</em>. This
+                    prediction was dominated by a large negative item bias of around
+                    -1.80.
+                </p>
+
+                <p>
+                    The comparison was revealing because the personalised latent
+                    interactions contributed relatively little in both cases. The
+                    recommendations appeared to be driven heavily by general movie
+                    popularity and user rating tendency rather than strongly personalised
+                    preferences.
+                </p>
+
+                <p>
+                    There was also an important uncertainty issue. The negative item bias
+                    for <em>Children of the Corn: The Gathering</em> was based on only
+                    17 training ratings, compared with 473 for <em>Star Wars</em>, yet
+                    the point predictions themselves did not communicate this difference
+                    in evidence.
+                </p>
+
+                <p>
+                    Finally, rerunning an example with a newer SHAP version changed the
+                    exact attribution values for the same prediction. This reinforced
+                    that explanation methods and their implementation details should also
+                    be treated as part of the analytical pipeline rather than as an
+                    unquestionable description of model behaviour.
+                </p>
+
+            </section>
+
+            <!-- Reflection -->
+            <section class="content-section">
+
+                <h2>Overall Reflection</h2>
+
+                <p>
+                    The three tasks changed how I think about recommender-system quality.
+                    Initially, it is easy to treat recommendation as a prediction problem
+                    and focus on improving metrics such as RMSE. The practical exercise
+                    showed that this is only one part of the problem.
+                </p>
+
+                <p>
+                    The matrix-factorisation model achieved only a small improvement over
+                    the much simpler bias baseline and began to overfit after only a few
+                    epochs. Ranking evaluation then revealed limited catalogue coverage,
+                    while the cold-start analysis showed considerably worse performance
+                    for users with little interaction history.
+                </p>
+
+                <p>
+                    The SHAP investigation was particularly useful because it connected
+                    the practical model back to the earlier discussion of explainability.
+                    Although the explanation was highly faithful to the model's arithmetic,
+                    much of the prediction was explained by item and user biases, while
+                    the latent interactions responsible for personalisation remained
+                    difficult to interpret in meaningful human terms.
+                </p>
+
+                <p>
+                    Overall, I learned that choosing a recommender system requires
+                    balancing predictive accuracy, ranking quality, computational
+                    requirements, available data, generalisation, fairness and
+                    explainability. A more complex model is not automatically a better
+                    model, and a technically accurate explanation is not automatically
+                    useful to an end user.
+                </p>
+
+            </section>
+
+            <!-- Evidence -->
+            <section class="content-section">
+
+                <h2>Evidence</h2>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_08_Recommender_System.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Completed Recommender System Notebook →
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- References -->
+            <section class="content-section">
+
+                <h2>References</h2>
+
+                <p>
+                    Lundberg, S. M. and Lee, S.-I. (2017) 'A unified approach to
+                    interpreting model predictions', <em>Advances in Neural Information
+                    Processing Systems 30</em>.
+                </p>
+
+                <p>
+                    Molnar, C. (2025) <em>Interpretable Machine Learning: A Guide for
+                    Making Black Box Models Explainable</em>. 3rd edn.
+                </p>
+
+                <p>
+                    Rendle, S. <em>et al.</em> (2020) 'Neural collaborative filtering vs.
+                    matrix factorization revisited', <em>arXiv</em>, arXiv:2005.09683.
+                </p>
+
+                <p>
+                    Ribeiro, M. T., Singh, S. and Guestrin, C. (2016) '"Why should I
+                    trust you?": Explaining the predictions of any classifier',
+                    <em>Proceedings of the 22nd ACM SIGKDD International Conference
+                    on Knowledge Discovery and Data Mining</em>, pp. 1135-1144.
+                </p>
+
+                <p>
+                    Yu, X. <em>et al.</em> (2024) 'Comparison of deep and conventional machine
+                    learning models for prediction of one supply chain management
+                    distribution cost', <em>Scientific Reports</em>, 14, 24195.
+                </p>
+
+                <p>
+                    Zhang, Y. and Chen, X. (2020) 'Explainable recommendation:
+                    a survey and new perspectives', <em>Foundations and Trends in
+                    Information Retrieval</em>, 14(1), pp. 1-101.
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
