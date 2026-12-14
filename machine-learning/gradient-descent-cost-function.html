@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Gradient Descent and Cost Function | Lara Koller</title>
+
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 8
+            </p>
+
+            <h1>Gradient Descent and Cost Function</h1>
+
+            <p>
+                Investigating how learning rate and iteration count affect
+                convergence during gradient descent.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    This activity explored gradient descent by varying the learning
+                    rate and number of iterations used to minimise a mean squared
+                    error cost function.
+                </p>
+
+                <p>
+                    The supplied example used five observations that followed the
+                    relationship y = 2x + 3 exactly. The optimal model was therefore
+                    known in advance: a slope of 2, an intercept of 3 and a minimum
+                    cost of 0.
+                </p>
+
+                <p>
+                    I extended the original exercise by comparing several combinations
+                    of learning rates and iteration counts, measuring how quickly each
+                    setting approached the minimum and identifying the point at which
+                    the optimisation became unstable.
+                </p>
+
+            </section>
+
+            <!-- Experiment 1 -->
+            <section class="content-section">
+
+                <h2>Learning Rate and Iteration Experiments</h2>
+
+                <p>
+                    I tested learning rates between 0.001 and 0.1 with iteration counts
+                    ranging from 10 to 10,000. The experiments showed that neither a
+                    larger learning rate nor a larger number of iterations automatically
+                    produces a better result.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Iterations</th>
+                                <th>Learning Rate</th>
+                                <th>Final m</th>
+                                <th>Final b</th>
+                                <th>Final Cost</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>10</td>
+                                <td>0.01</td>
+                                <td>2.432</td>
+                                <td>0.755</td>
+                                <td>1.566</td>
+                            </tr>
+
+                            <tr>
+                                <td>10</td>
+                                <td>0.05</td>
+                                <td>2.531</td>
+                                <td>1.084</td>
+                                <td>0.6911</td>
+                            </tr>
+
+                            <tr>
+                                <td>10</td>
+                                <td>0.08</td>
+                                <td>1.631</td>
+                                <td>1.038</td>
+                                <td>12.05</td>
+                            </tr>
+
+                            <tr>
+                                <td>100</td>
+                                <td>0.05</td>
+                                <td>2.114</td>
+                                <td>2.587</td>
+                                <td>0.03212</td>
+                            </tr>
+
+                            <tr>
+                                <td>100</td>
+                                <td>0.08</td>
+                                <td>2.041</td>
+                                <td>2.854</td>
+                                <td>0.004121</td>
+                            </tr>
+
+                            <tr>
+                                <td>1,000</td>
+                                <td>0.05</td>
+                                <td>2.000</td>
+                                <td>3.000</td>
+                                <td>≈ 0</td>
+                            </tr>
+
+                            <tr>
+                                <td>1,000</td>
+                                <td>0.08</td>
+                                <td>2.000</td>
+                                <td>3.000</td>
+                                <td>≈ 0</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    With only ten iterations, a learning rate of 0.05 performed better
+                    than 0.08. The larger learning rate initially overshot the optimal
+                    slope and oscillated around it before settling. This showed that a
+                    faster learning rate may require enough iterations before its
+                    advantage becomes visible.
+                </p>
+
+            </section>
+
+            <!-- Convergence Speed -->
+            <section class="content-section">
+
+                <h2>Convergence Speed</h2>
+
+                <p>
+                    I next measured how many iterations were required for the cost to
+                    fall below 0.000001, which I treated as practically zero.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Learning Rate</th>
+                                <th>Iterations to Cost &lt; 0.000001</th>
+                                <th>Outcome</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>0.01</td>
+                                <td>2,031</td>
+                                <td>Converged slowly</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.05</td>
+                                <td>404</td>
+                                <td>Converged</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.08</td>
+                                <td>251</td>
+                                <td>Fastest tested stable setting</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.085</td>
+                                <td>Never</td>
+                                <td>Diverged</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.09</td>
+                                <td>Never</td>
+                                <td>Diverged</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Increasing the learning rate therefore accelerated convergence only
+                    up to a certain point. A learning rate of 0.08 reached the selected
+                    cost threshold in only 251 iterations compared with 2,031 iterations
+                    for 0.01.
+                </p>
+
+            </section>
+
+            <!-- Stability Boundary -->
+            <section class="content-section">
+
+                <h2>Finding the Stability Boundary</h2>
+
+                <p>
+                    I then tested learning rates between 0.080 and 0.090 in increments
+                    of 0.001 to identify where gradient descent changed from convergence
+                    to divergence.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Learning Rate</th>
+                                <th>Behaviour</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>0.080</td>
+                                <td>Converges</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.081</td>
+                                <td>Converges</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.082</td>
+                                <td>Converges</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.083</td>
+                                <td>Converges</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.084</td>
+                                <td>Converges</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.085</td>
+                                <td>Diverges</td>
+                            </tr>
+
+                            <tr>
+                                <td>0.086 - 0.090</td>
+                                <td>Diverges</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    The experiments revealed a sharp stability boundary between
+                    learning rates of 0.084 and 0.085. At 0.085 and above, each update
+                    overshot the minimum by a greater amount than the previous one,
+                    causing the cost to increase rather than decrease.
+                </p>
+
+                <p>
+                    With a learning rate of 0.09, the cost reached trillions within
+                    100 iterations and eventually overflowed to NaN. For this particular
+                    dataset, the theoretical boundary is approximately 0.0845.
+                </p>
+
+            </section>
+
+            <!-- Key Findings -->
+            <section class="content-section">
+
+                <h2>Key Findings</h2>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Observation</th>
+                                <th>What It Demonstrated</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Very small learning rate</td>
+                                <td>
+                                    Gradient descent moves towards the minimum but may
+                                    require many iterations.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Larger stable learning rate</td>
+                                <td>
+                                    Convergence can be much faster when the step size is
+                                    increased appropriately.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Too few iterations</td>
+                                <td>
+                                    A potentially good learning rate may appear worse
+                                    before it has had enough steps to converge.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Learning rate above stability limit</td>
+                                <td>
+                                    Updates overshoot the minimum and gradient descent
+                                    diverges instead of converging.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Data scaling</td>
+                                <td>
+                                    A suitable learning rate depends on the scale of the
+                                    input data rather than being a universal constant.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Reflection -->
+            <section class="content-section">
+
+                <h2>Reflection</h2>
+
+                <p>
+                    The activity made the relationship between learning rate and
+                    iterations much clearer to me. I initially expected that a larger
+                    learning rate would simply reach the minimum faster, but the
+                    experiments showed that this is only true while the update steps
+                    remain stable.
+                </p>
+
+                <p>
+                    I also found it useful to see that the best setting depends partly
+                    on how many iterations are available. At ten iterations, a learning
+                    rate of 0.05 produced a lower cost than 0.08, even though 0.08 was
+                    ultimately much faster at reaching the minimum. The larger step size
+                    initially caused the parameter estimates to overshoot and oscillate
+                    around their optimal values before converging.
+                </p>
+
+                <p>
+                    Another important lesson was that the learning rate cannot be chosen
+                    independently of the dataset. Its appropriate size depends on the
+                    scale of the input values, which helps explain why feature scaling
+                    and normalisation are important when training machine learning
+                    models.
+                </p>
+
+                <p>
+                    In this simple linear regression example, the cost surface has a
+                    single global minimum, so local minima were not a problem. More
+                    complex neural networks can instead have non-convex cost surfaces,
+                    making optimisation more difficult.
+                </p>
+
+            </section>
+
+            <!-- Evidence -->
+            <section class="content-section">
+
+                <h2>Evidence</h2>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_08_Ex4_Gradient_Descent_Cost_Function.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Completed Jupyter Notebook →
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
