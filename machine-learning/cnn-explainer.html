@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CNN Explainer | Lara Koller</title>
+
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 10
+            </p>
+
+            <h1>CNN Explainer</h1>
+
+            <p>
+                Why did a chair score as highly as a correctly classified pizza?
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    I used
+                    <a href="https://poloclub.github.io/cnn-explainer/"
+                       target="_blank"
+                       rel="noopener noreferrer">CNN Explainer</a>
+                    to follow three of my own images through Tiny VGG, a convolutional
+                    neural network trained to distinguish ten classes. Each image
+                    entered the network as a 64 × 64 pixel image with three colour channels.
+                </p>
+
+                <p>
+                    I chose a pizza because it had an exact label, a teacup because
+                    it resembled the espresso example, and a chair because it had
+                    no obvious equivalent among the ten classes.
+                </p>
+
+            </section>
+
+            <!-- Prediction Results -->
+            <section class="content-section">
+
+                <h2>Prediction Results</h2>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Input</th>
+                                <th scope="col">Top prediction</th>
+                                <th scope="col">Approximate score</th>
+                                <th scope="col">Interpretation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Pizza</td>
+                                <td>Pizza</td>
+                                <td>60%</td>
+                                <td>Correct classification</td>
+                            </tr>
+
+                            <tr>
+                                <td>Teacup</td>
+                                <td>Espresso</td>
+                                <td>90%</td>
+                                <td>Visually related class</td>
+                            </tr>
+
+                            <tr>
+                                <td>Chair</td>
+                                <td>Ladybug</td>
+                                <td>60%</td>
+                                <td>Incorrect classification</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    I estimated the scores from the output bars. The horizontal
+                    scale changes between screenshots, so bars of similar length
+                    can represent different scores.
+                </p>
+
+            </section>
+
+            <!-- Visual Evidence -->
+            <section class="content-section">
+
+                <h2>Following the Images Through the Network</h2>
+
+                <p>
+                    Select any screenshot to inspect the feature maps at full size.
+                </p>
+
+                <!-- Pizza -->
+                <h3>Pizza</h3>
+
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/cnn-explainer/pizza-prediction.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/cnn-explainer/pizza-prediction.png"
+                            alt="Circular pizza outlines in the feature maps. Pizza ranks first at about 60%."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 1. Pizza ranked first, followed by espresso.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    I could trace the circular outline of the pizza through several
+                    convolutional layers. Some feature maps emphasised the rim,
+                    while others showed more detail inside it. Seeing these
+                    differences helped me understand how several filters can
+                    respond to different parts of the same image.
+                </p>
+
+                <!-- Teacup -->
+                <h3>Teacup</h3>
+
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/cnn-explainer/teacup-prediction.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/cnn-explainer/teacup-prediction.png"
+                            alt="Feature maps of a teacup and saucer. Espresso ranks first at about 90%."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 2. The teacup produced the highest score of the
+                        three tests.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    The cup and saucer remained visible in several early maps.
+                    Espresso was a plausible visual match, but the model had no
+                    tea or teacup label. Its high score gave me no reason to
+                    conclude that it could distinguish the drinks.
+                </p>
+
+                <!-- Chair -->
+                <h3>Chair</h3>
+
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/cnn-explainer/chair-prediction.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/cnn-explainer/chair-prediction.png"
+                            alt="Chair legs and seat visible in early feature maps. Ladybug ranks first at about 60%."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 3. The chair received a similar score to the pizza
+                        despite the incorrect label.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    I could still recognise the seat and legs in several feature
+                    maps. This made the ladybug prediction particularly surprising.
+                    The maps showed where filters responded, but I could not
+                    establish which features led to that prediction.
+                </p>
+
+            </section>
+
+            <!-- Layer Analysis -->
+            <section class="content-section">
+
+                <h2>What Changed Between Layers?</h2>
+
+                <p>
+                    <strong>Convolution.</strong> The first filters preserved
+                    recognisable outlines. Across the four convolutional layers,
+                    the maps became coarser and individual details were harder to trace.
+                </p>
+
+                <p>
+                    <strong>ReLU.</strong> Comparing each convolution with its
+                    ReLU output helped me understand why some maps appeared
+                    almost blank. ReLU sets negative values to zero, leaving
+                    positive activations unchanged.
+                </p>
+
+                <p>
+                    <strong>Max pooling.</strong> Each pooling layer retained
+                    the largest value in each 2 × 2 window. The first reduced
+                    the maps from 60 × 60 to 30 × 30 and the second from
+                    26 × 26 to 13 × 13. By that stage, I could sometimes
+                    recognise only a rough outline.
+                </p>
+
+            </section>
+
+            <!-- Overall Reflection -->
+            <section class="content-section">
+
+                <h2>Overall Reflection</h2>
+
+                <p>
+                    In <a href="cnn-model-activity.html">Unit 9</a>, I examined
+                    why a CNN confused an aeroplane with a ship. Both labels
+                    were available to that model. In this activity, even a
+                    perfect ranking of the ten available classes could never
+                    have returned the label “chair”.
+                </p>
+
+                <p>
+                    The softmax scores sum to 100% across the available classes.
+                    CNN Explainer always displayed a top prediction and offered
+                    no “unknown” option. A simple rule accepting every prediction
+                    above 50% would have accepted all three results, including
+                    the chair as a ladybug.
+                </p>
+
+                <p>
+                    I tested only one image per category, and the chair was
+                    partly cropped. I would repeat the exercise with several
+                    examples per category and compare cropped and uncropped
+                    versions of the same chair. Before deploying a classifier,
+                    I would also test how often it accepts unfamiliar objects
+                    and decide when it should withhold a prediction.
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
