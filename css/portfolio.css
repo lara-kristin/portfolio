@@ -792,3 +792,39 @@ main {
     }
 
 }
+
+
+/* Machine Learning charts and graphs */
+
+.evidence-figure:has(
+    img[src^="images/exploratory-data-analysis/"],
+    img[src^="images/linear-regression/"],
+    img[src^="images/k-means-clustering/"],
+    img[src^="images/gradient-descent/"],
+    img[src^="images/recommender-systems/"],
+    img[src^="images/cnn-model-activity/"]
+) {
+    width: 100%;
+    max-width: 700px;
+    margin: 28px auto;
+
+    & figcaption {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-style: italic;
+        line-height: 1.5;
+        text-align: center;
+        text-wrap: pretty;
+    }
+}
+
+
+/* Extra space for figures containing multiple plots */
+
+.evidence-figure:has(
+    img[src$="/scatter-plot-matrix.png"],
+    img[src^="images/k-means-clustering/"]
+) {
+    max-width: 850px;
+}
