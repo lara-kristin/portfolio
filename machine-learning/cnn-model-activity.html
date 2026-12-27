@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>CNN Model Activity | Lara Koller</title>
+
     <link rel="stylesheet" href="../css/portfolio.css">
 </head>
+
 <body>
 
     <!-- Navigation -->
@@ -286,37 +290,51 @@
                 <h2>Ethical and Social Implications of Facial Recognition</h2>
 
                 <p>
-                    Reading Wall (2019) made me reconsider what I would ask before
-                    deploying an image recognition system. With CIFAR-10, I could
-                    check a prediction against a label. In a police trial, a person
-                    may have to explain who they are because a system flagged them.
+                    Reading Wall (2019) made me reconsider how the performance of
+                    facial recognition systems should be evaluated. An overall
+                    accuracy score reveals little about who experiences errors
+                    and what consequences those errors may have.
                 </p>
 
                 <p>
-                    Across six Metropolitan Police trials, researchers analysed
-                    42 alerts. Officers completed 22 identity checks, of which
-                    14 revealed incorrect matches and eight confirmed correct ones
-                    (Fussey and Murray, 2019). For me, the 14 incorrect stops
-                    show why it matters to examine what happens after an alert,
-                    including how an officer decides whether to act on it.
+                    One concern is the potential for CNNs to reproduce biases
+                    present in their training data. Wall (2019) discusses research
+                    highlighting substantial differences in classification accuracy
+                    across demographic groups, particularly for darker-skinned
+                    women. This illustrates the importance of dataset
+                    representativeness and evaluating performance separately
+                    across different population groups.
                 </p>
 
                 <p>
-                    Buolamwini and Gebru (2018) found the highest error rates for
-                    darker-skinned women in three commercial gender classification
-                    systems. Their study concerned gender classification. A police
-                    watchlist system performs a different task, so I would want
-                    separate evidence of how often it falsely matches people
-                    across demographic groups under actual operating conditions.
+                    The Metropolitan Police trials discussed by Wall (2019)
+                    also demonstrate the potential consequences of false matches.
+                    When thousands of faces are scanned to identify a small
+                    number of individuals, even a relatively low false-positive
+                    rate can generate numerous incorrect alerts. Each false
+                    match could result in an innocent person being stopped
+                    or questioned. Combined with existing biases in policing
+                    data, this could reinforce social inequalities.
                 </p>
 
                 <p>
-                    Even a correct match raises questions about privacy. Can people
-                    move through public spaces anonymously? Who decides whose
-                    image goes on a watchlist, and how can someone challenge their
-                    inclusion? I believe suppliers share responsibility for foreseeable
-                    harms. I would expect independent oversight and a clear legal
-                    justification for scanning people in public.
+                    Privacy presents a further concern, even when identification
+                    is accurate. The legal challenge brought by Ed Bridges
+                    raises questions about whether individuals should be
+                    subject to biometric surveillance while moving through
+                    public spaces and how their personal information should
+                    be protected.
+                </p>
+
+                <p>
+                    Regarding professional responsibility, I agree with the
+                    position discussed by Wall (2019) that developers should
+                    question whether AI should be deployed in certain situations
+                    at all. I find it difficult to justify technology providers
+                    distancing themselves from foreseeable consequences of
+                    their products. Independent regulation and oversight are
+                    particularly important when fundamental rights and
+                    individual freedoms are involved.
                 </p>
 
             </section>
@@ -327,12 +345,38 @@
                 <h2>Overall Reflection</h2>
 
                 <p>
-                    The most useful question I asked was what a predicted label
-                    actually told me. The CNN identified 642 of the 1,000 cats,
-                    yet most of its cat predictions were wrong. Before trusting
-                    an alert, I would now ask how often alerts prove correct,
-                    who bears the cost of a mistake and whether the intended
-                    benefit justifies using the system at all.
+                    The practical exercise helped me understand why overall
+                    accuracy alone can be misleading. Although the CNN achieved
+                    a test accuracy of 63.82%, its performance varied considerably
+                    between individual classes. For example, the model correctly
+                    identified 642 of the 1,000 cats, yet most images it classified
+                    as cats belonged to other categories.
+                </p>
+
+                <p>
+                    Examining the confusion matrix and individual predictions
+                    encouraged me to question which features the model had
+                    learned and whether the training data adequately represented
+                    the situations it encountered during testing.
+                </p>
+
+                <p>
+                    Connecting these findings with the ethical issues discussed
+                    by Wall (2019) made me more aware of the responsibilities
+                    associated with developing machine learning systems.
+                    While misclassifying an aeroplane as a ship has limited
+                    consequences in this exercise, an incorrect identification
+                    in a policing context could have serious implications
+                    for an individual.
+                </p>
+
+                <p>
+                    My main takeaway is that deciding whether a model is ready
+                    for deployment requires both technical evaluation and
+                    ethical judgement. In future projects, I would examine
+                    class-specific performance, dataset representativeness,
+                    potential biases and the consequences of incorrect
+                    predictions before recommending deployment.
                 </p>
 
             </section>
@@ -360,28 +404,12 @@
                 <h2>References</h2>
 
                 <p>
-                    Buolamwini, J. and Gebru, T. (2018)
-                    <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">
-                        ‘Gender Shades: Intersectional Accuracy Disparities
-                        in Commercial Gender Classification’</a>,
-                    <em>Proceedings of Machine Learning Research</em>,
-                    81, pp. 77–91.
-                </p>
-
-                <p>
-                    Fussey, P. and Murray, D. (2019)
-                    <a href="https://repository.essex.ac.uk/24946/1/London-Met-Police-Trial-of-Facial-Recognition-Tech-Report-2.pdf#page=70">
-                        <em>Independent Report on the London Metropolitan
-                        Police Service’s Trial of Live Facial Recognition
-                        Technology</em></a>.
-                    University of Essex, Table 4.4.
-                </p>
-
-                <p>
-                    Wall, M. (2019)
-                    <a href="https://www.bbc.com/news/business-48842750">
-                        ‘Biased and wrong? Facial recognition tech in the dock’</a>,
-                    <em>BBC News</em>, 8 July (Accessed: 21 December 2026).
+                    Wall, M. (2019) 'Biased and wrong? Facial recognition tech in the dock',
+                    <em>BBC News</em>, 8 July. Available at:
+                    <a href="https://www.bbc.com/news/business-48842750"
+                       target="_blank"
+                       rel="noopener noreferrer">https://www.bbc.com/news/business-48842750</a>
+                    (Accessed: 21 December 2026).
                 </p>
 
             </section>
@@ -411,4 +439,5 @@
     </footer>
 
 </body>
+
 </html>
