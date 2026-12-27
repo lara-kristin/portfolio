@@ -78,10 +78,11 @@
                 <h2>Activity Overview</h2>
 
                 <p>
-                    When I changed the test image from index 16 to 10, the model
-                    labelled an aeroplane as a ship. I wanted to know how often
-                    it made that particular mistake. I compared five individual
-                    predictions with the confusion matrix for all 10,000 test images.
+                    When I changed the test image from index 16 to 10, the
+                    model labelled an aeroplane as a ship. I wanted to know
+                    how often it made that particular mistake. I compared
+                    five individual predictions with the confusion matrix
+                    for all 10,000 test images.
                 </p>
 
             </section>
@@ -92,20 +93,22 @@
                 <h2>How the CNN Classified Images</h2>
 
                 <p>
-                    I ran the supplied convolutional neural network (CNN) on CIFAR-10.
-                    Each image contains 32 × 32 pixels and three colour channels.
-                    I scaled the pixel values to the range 0–1 and one-hot encoded
-                    the ten classes. I used 40,000 images for training, 10,000 for
-                    validation and 10,000 for testing.
+                    I ran the supplied convolutional neural network (CNN)
+                    on CIFAR-10. Each image contains 32 × 32 pixels and
+                    three colour channels. I scaled the pixel values to
+                    the range 0–1 and one-hot encoded the ten classes.
+                    I used 40,000 images for training, 10,000 for validation
+                    and 10,000 for testing.
                 </p>
 
                 <p>
-                    Each of the two convolutional layers used 32 filters of size
-                    4 × 4 with ReLU activation. After each layer, 2 × 2 max pooling
-                    retained the strongest activation in each window. The model
-                    flattened the resulting feature maps and passed them through
-                    a dense layer of 256 units. A softmax layer produced a score
-                    for each of the ten classes.
+                    Each of the two convolutional layers used 32 filters
+                    of size 4 × 4 with ReLU activation. After each layer,
+                    2 × 2 max pooling retained the strongest activation
+                    in each window. The model flattened the resulting
+                    feature maps and passed them through a dense layer
+                    of 256 units. A softmax layer produced a score for
+                    each of the ten classes.
                 </p>
 
                 <p>
@@ -123,9 +126,105 @@
                 <h2>Training and Validation</h2>
 
                 <p>
-                    Validation loss reached its lowest value at epoch 4. It then
-                    rose for two consecutive epochs, triggering early stopping.
-                    Over the same period, validation accuracy increased slightly.
+                    The model was configured to train for a maximum of
+                    25 epochs using the Adam optimiser and categorical
+                    cross-entropy loss. Early stopping monitored validation
+                    loss with a patience of two epochs. Training stopped
+                    after six epochs.
+                </p>
+
+                <p>
+                    I examined both loss and accuracy to assess how well
+                    the model generalised to unseen images. Both figures
+                    use zero-based indexing, meaning that index 0 represents
+                    the first training epoch.
+                </p>
+
+                <h3>Training and Validation Loss</h3>
+
+                <p>
+                    As shown in Figure 1, training loss decreased continuously
+                    throughout all six epochs. Validation loss initially
+                    followed a similar pattern, reaching its minimum of
+                    1.067 at epoch 4 before increasing over the following
+                    two epochs.
+                </p>
+
+                <!-- Figure 1: Training and Validation Loss -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/cnn-model-activity/cnn-training-validation-loss.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/cnn-model-activity/cnn-training-validation-loss.png"
+                            alt="Training and validation loss across six CNN training epochs. Training loss decreases continuously, while validation loss reaches its minimum at epoch 4 before increasing."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 1. Training and validation categorical
+                        cross-entropy loss across six epochs for the
+                        CIFAR-10 convolutional neural network.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    The widening gap between training and validation loss
+                    suggested that the model was beginning to overfit.
+                    Between epochs 4 and 6, training loss decreased from
+                    0.945 to 0.758, while validation loss increased from
+                    1.067 to 1.127. The model was fitting the training
+                    observations increasingly well, but this improvement
+                    did not extend to validation loss.
+                </p>
+
+                <h3>Training and Validation Accuracy</h3>
+
+                <p>
+                    Figure 2 shows a different pattern. Training accuracy
+                    increased steadily from approximately 44.97% to 73.70%,
+                    while validation accuracy increased from 54.17% to
+                    63.50%. However, the improvement in validation accuracy
+                    became progressively smaller during the later epochs.
+                </p>
+
+                <!-- Figure 2: Training and Validation Accuracy -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/cnn-model-activity/cnn-training-validation-accuracy.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/cnn-model-activity/cnn-training-validation-accuracy.png"
+                            alt="Training and validation accuracy across six CNN training epochs. Training accuracy rises to approximately 73.70%, while validation accuracy reaches 63.50%."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 2. Training and validation classification
+                        accuracy across six epochs for the CIFAR-10
+                        convolutional neural network.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    By epoch 6, the difference between training and
+                    validation accuracy had reached approximately 10.2
+                    percentage points. The final three epochs illustrate
+                    how the two evaluation metrics developed differently.
                 </p>
 
                 <div class="table-wrapper">
@@ -134,10 +233,11 @@
 
                         <thead>
                             <tr>
-                                <th>Epoch</th>
-                                <th>Training accuracy</th>
-                                <th>Validation accuracy</th>
-                                <th>Validation loss</th>
+                                <th scope="col">Epoch</th>
+                                <th scope="col">Training accuracy</th>
+                                <th scope="col">Validation accuracy</th>
+                                <th scope="col">Training loss</th>
+                                <th scope="col">Validation loss</th>
                             </tr>
                         </thead>
 
@@ -147,6 +247,7 @@
                                 <td>4</td>
                                 <td>66.93%</td>
                                 <td>62.88%</td>
+                                <td>0.945</td>
                                 <td>1.067</td>
                             </tr>
 
@@ -154,6 +255,7 @@
                                 <td>5</td>
                                 <td>70.49%</td>
                                 <td>63.16%</td>
+                                <td>0.847</td>
                                 <td>1.085</td>
                             </tr>
 
@@ -161,6 +263,7 @@
                                 <td>6</td>
                                 <td>73.70%</td>
                                 <td>63.50%</td>
+                                <td>0.758</td>
                                 <td>1.127</td>
                             </tr>
 
@@ -170,13 +273,41 @@
 
                 </div>
 
+                <h3>Interpreting the Results</h3>
+
                 <p>
-                    Accuracy counts correct labels, while cross-entropy also
-                    accounts for the probability assigned to the true class.
-                    A few increasingly confident mistakes could therefore raise
-                    loss even as accuracy improved. The notebook kept the final
-                    weights from epoch 6 and achieved
+                    I initially found it surprising that validation accuracy
+                    continued to improve while validation loss increased.
+                    Accuracy counts correct classifications, while
+                    cross-entropy also accounts for the probability assigned
+                    to the true class. A few increasingly confident mistakes
+                    could therefore raise the average loss even as the
+                    proportion of correctly classified images increased.
+                </p>
+
+                <p>
+                    This demonstrated why monitoring accuracy alone could
+                    have led me to overlook signs of overfitting. The choice
+                    of evaluation metric directly influenced when training
+                    stopped and how I interpreted the model's performance.
+                </p>
+
+                <p>
+                    Although validation loss was lowest at epoch 4, the
+                    early stopping configuration did not restore the best
+                    model weights. The notebook retained the final weights
+                    from epoch 6 and achieved
                     <strong>63.82% test accuracy</strong>.
+                </p>
+
+                <p>
+                    In a future experiment, I would enable
+                    <code>restore_best_weights=True</code> and evaluate
+                    the model selected through validation loss. This would
+                    allow me to investigate whether retaining the epoch 4
+                    weights improved generalisation. The current results
+                    alone cannot establish whether those weights would
+                    have achieved higher test accuracy.
                 </p>
 
             </section>
@@ -188,8 +319,9 @@
 
                 <p>
                     I kept the same index for displaying the image, generating
-                    the prediction and checking the true label. The original dog
-                    and the cat were the two images the model classified correctly.
+                    the prediction and checking the true label. The original
+                    dog and the cat were the two images the model classified
+                    correctly.
                 </p>
 
                 <div class="table-wrapper">
@@ -198,10 +330,10 @@
 
                         <thead>
                             <tr>
-                                <th>Test index</th>
-                                <th>Actual label</th>
-                                <th>Prediction</th>
-                                <th>Result</th>
+                                <th scope="col">Test index</th>
+                                <th scope="col">Actual label</th>
+                                <th scope="col">Prediction</th>
+                                <th scope="col">Result</th>
                             </tr>
                         </thead>
 
@@ -237,7 +369,7 @@
 
                             <tr>
                                 <td>10</td>
-                                <td>Airplane</td>
+                                <td>Aeroplane</td>
                                 <td>Ship</td>
                                 <td>Incorrect</td>
                             </tr>
@@ -261,25 +393,28 @@
                 <h2>What the Confusion Matrix Revealed</h2>
 
                 <p>
-                    Of 1,000 aeroplanes, the CNN labelled 109 as ships. In the
-                    reverse direction, it labelled 55 of 1,000 ships as aeroplanes.
-                    I would have missed that difference if I had only checked
-                    whether the prediction for image 10 was correct.
+                    Of 1,000 aeroplanes, the CNN labelled 109 as ships.
+                    In the reverse direction, it labelled 55 of 1,000 ships
+                    as aeroplanes. I would have missed that difference if
+                    I had only checked whether the prediction for image
+                    10 was correct.
                 </p>
 
                 <p>
-                    The prediction for image 15 initially seemed harder to explain.
-                    The model labelled 52 ships and 303 dogs as cats. Precision
-                    for the cat class was just 0.39, meaning that only about 39%
-                    of images labelled as cats actually were cats.
+                    The prediction for image 15 initially seemed harder to
+                    explain. The model labelled 52 ships and 303 dogs as
+                    cats. Precision for the cat class was just 0.39,
+                    meaning that only about 39% of images labelled as
+                    cats actually were cats.
                 </p>
 
                 <p>
-                    I wondered whether the model relied on background colours,
-                    such as the blue of sky or water. To test this, I would keep
-                    each object fixed, vary its background and compare the class
-                    scores across many images. The confusion matrix alone cannot
-                    tell me which visual features influenced a prediction.
+                    I wondered whether the model relied on background
+                    colours, such as the blue of sky or water. To test
+                    this, I would keep each object fixed, vary its background
+                    and compare the class scores across many images. The
+                    confusion matrix alone cannot tell me which visual
+                    features influenced a prediction.
                 </p>
 
             </section>
@@ -290,31 +425,32 @@
                 <h2>Ethical and Social Implications of Facial Recognition</h2>
 
                 <p>
-                    Reading Wall (2019) made me reconsider how the performance of
-                    facial recognition systems should be evaluated. An overall
-                    accuracy score reveals little about who experiences errors
-                    and what consequences those errors may have.
+                    Reading Wall (2019) made me reconsider how the performance
+                    of facial recognition systems should be evaluated. An
+                    overall accuracy score reveals little about who experiences
+                    errors and what consequences those errors may have.
                 </p>
 
                 <p>
                     One concern is the potential for CNNs to reproduce biases
-                    present in their training data. Wall (2019) discusses research
-                    highlighting substantial differences in classification accuracy
-                    across demographic groups, particularly for darker-skinned
-                    women. This illustrates the importance of dataset
-                    representativeness and evaluating performance separately
-                    across different population groups.
+                    present in their training data. Wall (2019) discusses
+                    research highlighting substantial differences in
+                    classification accuracy across demographic groups,
+                    particularly for darker-skinned women. This illustrates
+                    the importance of dataset representativeness and evaluating
+                    performance separately across different population groups.
                 </p>
 
                 <p>
                     The Metropolitan Police trials discussed by Wall (2019)
-                    also demonstrate the potential consequences of false matches.
-                    When thousands of faces are scanned to identify a small
-                    number of individuals, even a relatively low false-positive
-                    rate can generate numerous incorrect alerts. Each false
-                    match could result in an innocent person being stopped
-                    or questioned. Combined with existing biases in policing
-                    data, this could reinforce social inequalities.
+                    also demonstrate the potential consequences of false
+                    matches. When thousands of faces are scanned to identify
+                    a small number of individuals, even a relatively low
+                    false-positive rate can generate numerous incorrect
+                    alerts. Each false match could result in an innocent
+                    person being stopped or questioned. Combined with existing
+                    biases in policing data, this could reinforce social
+                    inequalities.
                 </p>
 
                 <p>
@@ -329,12 +465,12 @@
                 <p>
                     Regarding professional responsibility, I agree with the
                     position discussed by Wall (2019) that developers should
-                    question whether AI should be deployed in certain situations
-                    at all. I find it difficult to justify technology providers
-                    distancing themselves from foreseeable consequences of
-                    their products. Independent regulation and oversight are
-                    particularly important when fundamental rights and
-                    individual freedoms are involved.
+                    question whether AI should be deployed in certain
+                    situations at all. I find it difficult to justify
+                    technology providers distancing themselves from foreseeable
+                    consequences of their products. Independent regulation and
+                    oversight are particularly important when fundamental
+                    rights and individual freedoms are involved.
                 </p>
 
             </section>
@@ -347,10 +483,11 @@
                 <p>
                     The practical exercise helped me understand why overall
                     accuracy alone can be misleading. Although the CNN achieved
-                    a test accuracy of 63.82%, its performance varied considerably
-                    between individual classes. For example, the model correctly
-                    identified 642 of the 1,000 cats, yet most images it classified
-                    as cats belonged to other categories.
+                    a test accuracy of 63.82%, its performance varied
+                    considerably between individual classes. For example,
+                    the model correctly identified 642 of the 1,000 cats,
+                    yet most images it classified as cats belonged to other
+                    categories.
                 </p>
 
                 <p>
@@ -404,11 +541,13 @@
                 <h2>References</h2>
 
                 <p>
-                    Wall, M. (2019) 'Biased and wrong? Facial recognition tech in the dock',
-                    <em>BBC News</em>, 8 July. Available at:
-                    <a href="https://www.bbc.com/news/business-48842750"
-                       target="_blank"
-                       rel="noopener noreferrer">https://www.bbc.com/news/business-48842750</a>
+                    Wall, M. (2019) 'Biased and wrong? Facial recognition
+                    tech in the dock', <em>BBC News</em>, 8 July.
+                    Available at:
+                    <a
+                        href="https://www.bbc.com/news/business-48842750"
+                        target="_blank"
+                        rel="noopener noreferrer">https://www.bbc.com/news/business-48842750</a>
                     (Accessed: 21 December 2026).
                 </p>
 

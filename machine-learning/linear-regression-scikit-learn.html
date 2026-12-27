@@ -131,7 +131,7 @@
                 <p>
                     The scatter plot showed no clear linear relationship between mean
                     population and mean GDP per capita. Pearson's correlation coefficient
-                    was -0.067 with a p-value of 0.336 (n = 208).
+                    was −0.067 with a p-value of 0.336 (n = 208).
                 </p>
 
                 <p>
@@ -157,32 +157,76 @@
                 <h2>Task B: Linear Regression</h2>
 
                 <p>
-                    The 208 countries were split into training and test sets using a fixed
-                    random seed. A Scikit-Learn linear regression model was then trained with
-                    mean population as the predictor and mean GDP per capita as the target.
+                    The 208 observations were split into a training set of 165 and a test
+                    set of 43 using a fixed random seed. A Scikit-Learn linear regression
+                    model was then trained with mean population as the predictor and mean
+                    GDP per capita as the target.
                 </p>
 
                 <p>
-                    The resulting model learned the relationship:
-                    GDP per capita = 14,934 − 0.0000111 × population.
-                    The regression line was almost flat relative to the variation in the data,
-                    supporting the weak relationship identified during the correlation
-                    analysis.
+                    The resulting model produced the following regression equation:
                 </p>
 
                 <p>
-                    Model performance was poor. The training R² was 0.003, meaning population
-                    explained only around 0.3% of the variation in GDP per capita. Test R²
-                    was -0.016, indicating that the model performed slightly worse than
-                    simply predicting the mean. The mean absolute error was approximately
-                    $18,200.
+                    <strong>
+                        GDP per capita = 14,934 − 0.0000111 × population
+                    </strong>
                 </p>
 
                 <p>
-                    The limitations of the model were also visible in individual predictions.
-                    For China, for example, the fitted linear model produced a slightly
-                    negative GDP-per-capita prediction, which is not economically meaningful.
-                    Population alone was therefore not a suitable predictor of GDP per capita.
+                    As shown in Figure 1, the fitted regression line had a slight
+                    negative slope relative to the overall variation in GDP per capita.
+                    Most observations were concentrated towards the lower end of the
+                    population range, where GDP per capita varied considerably.
+                </p>
+
+                <!-- Figure 1: Population and GDP Regression -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/linear-regression/population-gdp-regression.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/linear-regression/population-gdp-regression.png"
+                            alt="Scatter plot of mean population against mean GDP per capita showing substantial variation among countries with smaller populations and a downward-sloping fitted linear regression line."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 1. Linear regression of mean GDP per capita (2001–2020)
+                        on mean population (2001–2021) using the training dataset.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    The wide vertical spread of observations at similar population
+                    levels illustrated why population alone provided little predictive
+                    information. The presence of observations with exceptionally large
+                    populations also raised the possibility that a small number of
+                    high-leverage observations influenced the fitted regression line.
+                </p>
+
+                <p>
+                    Model performance was poor. The training R² was 0.003, meaning
+                    population explained only around 0.3% of the variation in GDP
+                    per capita within the training data. Test R² was −0.016,
+                    indicating that the model performed slightly worse than a
+                    constant prediction equal to the mean of the test observations.
+                    The mean absolute error was approximately $18,234.
+                </p>
+
+                <p>
+                    The limitations of the model were also visible in individual
+                    predictions. For China, for example, the fitted linear model
+                    produced a slightly negative GDP-per-capita prediction, which
+                    is not economically meaningful. Population alone was therefore
+                    not a suitable predictor of GDP per capita in this model.
                 </p>
 
             </section>

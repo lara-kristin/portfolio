@@ -85,9 +85,13 @@
                 </p>
 
                 <p>
-                    I completed all three seminar tasks: clustering the labelled Iris and
+                    I completed all three seminar tasks, clustering the labelled Iris and
                     Wine datasets and exploring cluster structures in the larger, unlabelled
                     WeatherAUS dataset.
+                </p>
+
+                <p>
+                    Select any figure to inspect the visualisation at full resolution.
                 </p>
 
             </section>
@@ -113,9 +117,49 @@
 
                 <p>
                     When K = 3 was used, the resulting clusters matched the true species
-                    labels for 83.3% of the flowers, with an Adjusted Rand Index of 0.620.
-                    Setosa was separated perfectly, while versicolor and virginica showed
-                    substantial overlap.
+                    labels for 83.3% of the flowers after mapping each cluster to its
+                    most frequent species. The Adjusted Rand Index was 0.620.
+                </p>
+
+                <!-- Figure 1: Iris Cluster Comparison -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/k-means-clustering/iris-cluster-comparison.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/k-means-clustering/iris-cluster-comparison.png"
+                            alt="Side-by-side scatter plots comparing K-Means clusters at K = 3 with actual Iris species using petal length and petal width."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 1. Comparison of K-Means clusters (left) and actual
+                        Iris species (right) using petal length and petal width.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    Figure 1 illustrates the clear separation of
+                    <em>Iris setosa</em> from the other two species.
+                    <em>Iris versicolor</em> and <em>Iris virginica</em>
+                    showed greater overlap, making their separation more difficult.
+                    The clustering algorithm successfully separated all setosa
+                    observations, while some versicolor and virginica observations
+                    were assigned to the same cluster.
+                </p>
+
+                <p>
+                    The colours in the two plots represent independently assigned
+                    cluster and species labels. Since K-Means assigns arbitrary
+                    numerical identifiers to clusters, different colours between
+                    the plots do not necessarily indicate a mismatch.
                 </p>
 
                 <p>
@@ -147,16 +191,56 @@
 
                 <p>
                     The scaled K-Means solution matched the true wine types for 96.6% of
-                    observations, with an Adjusted Rand Index of 0.897. Types 1 and 3 were
-                    clustered perfectly, while six Type 2 wines were assigned to other
-                    clusters.
+                    observations after mapping clusters to their most frequent wine types,
+                    with an Adjusted Rand Index of 0.897. Types 1 and 3 were clustered
+                    perfectly, while six Type 2 wines were assigned to other clusters.
+                </p>
+
+                <!-- Figure 2: Wine Cluster Comparison -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/k-means-clustering/wine-cluster-comparison.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/k-means-clustering/wine-cluster-comparison.png"
+                            alt="Side-by-side scatter plots comparing K-Means clusters at K = 3 with actual wine types using flavanoids and proline measurements."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 2. Comparison of K-Means clusters (left) and actual
+                        wine types (right) using flavanoids and proline measurements.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    Figure 2 shows broadly similar groupings between the clustering
+                    solution and the known wine types. Some overlap remains visible
+                    in the two-dimensional visualisation, particularly among
+                    observations with lower proline values.
+                </p>
+
+                <p>
+                    However, the visualisation displays only two of the 13 features
+                    used during clustering. Observations that appear close together
+                    in Figure 2 may differ considerably across the remaining chemical
+                    measurements. This helped explain why the clustering solution
+                    achieved a high level of agreement with the known classes despite
+                    some visible overlap.
                 </p>
 
                 <p>
                     The importance of feature scaling became especially clear when the same
                     clustering procedure was repeated without standardisation. The match
                     with the true classes fell from 96.6% to 70.2%, while the Adjusted Rand
-                    Index fell from 0.897 to 0.371. Large-valued features such as Proline
+                    Index fell from 0.897 to 0.371. Large-valued features such as proline
                     otherwise dominated the Euclidean-distance calculation.
                 </p>
 
@@ -180,15 +264,51 @@
                     K values from 2 to 6 were explored. There was no clear elbow, and the
                     silhouette scores were relatively low, with the highest values at
                     K = 2 (0.237) and K = 3 (0.228). This indicated that the weather data
-                    does not naturally form strongly separated clusters.
+                    did not naturally form strongly separated clusters under the chosen
+                    feature representation and clustering method.
+                </p>
+
+                <!-- Figure 3: WeatherAUS Cluster Comparison -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/k-means-clustering/weather-cluster-comparison.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/k-means-clustering/weather-cluster-comparison.png"
+                            alt="Five scatter plots comparing WeatherAUS clustering solutions from K = 2 to K = 6 using maximum temperature and humidity at 3 pm."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 3. Comparison of WeatherAUS clustering solutions
+                        from K = 2 to K = 6 using maximum temperature and humidity
+                        at 3 pm for a random sample of 3,000 observations.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    Figure 3 illustrates how increasing K divided the observations
+                    into progressively more groups. Considerable overlap remained
+                    visible across the different solutions, suggesting that increasing
+                    the number of clusters did not automatically produce more
+                    distinct weather categories in the two displayed dimensions.
                 </p>
 
                 <p>
-                    At K = 3, the clusters could nevertheless be interpreted as broadly
-                    representing hot and dry, windy and wet, and cool and calm weather
-                    conditions. These patterns remained relatively stable as K increased,
-                    although from K = 5 a small heavy-rain cluster appeared, illustrating
-                    the sensitivity of K-Means to unusual or extreme observations.
+                    Examining the cluster profiles across multiple weather variables
+                    provided further insight. At K = 3, the clusters could be interpreted
+                    as broadly representing hot and dry, windy and wet, and cool and
+                    calm weather conditions. These patterns remained relatively stable
+                    as K increased, although from K = 5 a small heavy-rain cluster
+                    appeared, illustrating the sensitivity of K-Means to unusual
+                    or extreme observations.
                 </p>
 
                 <p>
@@ -207,12 +327,22 @@
 
                 <p>
                     Comparing the three datasets showed that the performance and usefulness
-                    of K-Means depends heavily on the structure and preparation of the data.
-                    The Wine data contained three relatively distinct groups and produced
-                    clusters that closely matched the known classes. In contrast, the Iris
-                    data contained overlapping species, while the WeatherAUS data represented
-                    continuous and complex real-world conditions without clearly separated
-                    classes.
+                    of K-Means depend heavily on the structure and preparation of the data.
+                    The Wine dataset produced clusters that closely matched the known
+                    classes, while the Iris dataset contained overlapping species and the
+                    WeatherAUS dataset represented continuous and complex real-world
+                    conditions without clearly separated classes.
+                </p>
+
+                <p>
+                    The comparison also highlighted an important distinction between
+                    internal cluster separation and agreement with known labels.
+                    At K = 3, the Iris dataset achieved a higher silhouette score
+                    (0.459) than the Wine dataset (0.285), yet the Wine dataset
+                    achieved a substantially higher Adjusted Rand Index
+                    (0.897 compared with 0.620). This demonstrated that stronger
+                    geometric separation does not necessarily imply closer agreement
+                    with existing categories.
                 </p>
 
                 <p>
@@ -242,8 +372,8 @@
                     Data preparation also directly shaped the results. Scaling substantially
                     improved the Wine clustering, while the WeatherAUS analysis required
                     removing more than 17% of observations because of missing values.
-                    Although complete-case deletion made K-Means possible, it also raises a
-                    representational question: if missing values are not distributed
+                    Although complete-case deletion made K-Means possible, it also raised
+                    a representational question. If missing values are not distributed
                     randomly, the retained observations may not represent the original
                     dataset equally well. I would therefore examine the pattern and causes
                     of missingness before treating the resulting clusters as representative

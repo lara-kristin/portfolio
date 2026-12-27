@@ -86,8 +86,8 @@
                 <p>
                     The supplied example used five observations that followed the
                     relationship y = 2x + 3 exactly. The optimal model was therefore
-                    known in advance: a slope of 2, an intercept of 3 and a minimum
-                    cost of 0.
+                    known in advance, with a slope of 2, an intercept of 3 and a
+                    minimum cost of 0.
                 </p>
 
                 <p>
@@ -117,11 +117,11 @@
 
                         <thead>
                             <tr>
-                                <th>Iterations</th>
-                                <th>Learning Rate</th>
-                                <th>Final m</th>
-                                <th>Final b</th>
-                                <th>Final Cost</th>
+                                <th scope="col">Iterations</th>
+                                <th scope="col">Learning Rate</th>
+                                <th scope="col">Final m</th>
+                                <th scope="col">Final b</th>
+                                <th scope="col">Last Recorded Cost</th>
                             </tr>
                         </thead>
 
@@ -191,10 +191,10 @@
 
                 <p>
                     With only ten iterations, a learning rate of 0.05 performed better
-                    than 0.08. The larger learning rate initially overshot the optimal
-                    slope and oscillated around it before settling. This showed that a
-                    faster learning rate may require enough iterations before its
-                    advantage becomes visible.
+                    than 0.08. The larger learning rate initially caused the slope
+                    estimate to oscillate around its optimal value before settling.
+                    This showed that a larger learning rate may require enough
+                    iterations before its advantage becomes visible.
                 </p>
 
             </section>
@@ -203,6 +203,55 @@
             <section class="content-section">
 
                 <h2>Convergence Speed</h2>
+
+                <p>
+                    To investigate how the cost changed throughout the optimisation
+                    process, I plotted the mean squared error (MSE) for four learning
+                    rates across 60 iterations. I used a logarithmic scale on the
+                    vertical axis to make differences in convergence visible across
+                    several orders of magnitude.
+                </p>
+
+                <!-- Figure 1: Learning Rate Convergence -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/gradient-descent/learning-rate-convergence.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/gradient-descent/learning-rate-convergence.png"
+                            alt="Logarithmic plot of mean squared error over 60 iterations for learning rates of 0.01, 0.05, 0.08 and 0.085, showing different convergence speeds and divergence at 0.085."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 1. Mean squared error over 60 iterations for four
+                        learning rates, displayed on a logarithmic scale.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    Figure 1 shows that a learning rate of 0.05 produced the
+                    fastest initial reduction in cost. However, the cost associated
+                    with a learning rate of 0.08 fell below that of 0.05 at
+                    approximately iteration 28 and continued to decrease more
+                    rapidly. By the end of the plotted period, 0.08 had achieved
+                    the lowest cost of the four settings.
+                </p>
+
+                <p>
+                    A learning rate of 0.01 also reduced the cost, although progress
+                    became considerably slower after the initial iterations.
+                    Increasing the learning rate to 0.085 produced a fundamentally
+                    different outcome. The cost increased throughout the plotted
+                    period, indicating that the optimisation had become unstable.
+                </p>
 
                 <p>
                     I next measured how many iterations were required for the cost to
@@ -215,9 +264,9 @@
 
                         <thead>
                             <tr>
-                                <th>Learning Rate</th>
-                                <th>Iterations to Cost &lt; 0.000001</th>
-                                <th>Outcome</th>
+                                <th scope="col">Learning Rate</th>
+                                <th scope="col">Iterations to Cost &lt; 0.000001</th>
+                                <th scope="col">Outcome</th>
                             </tr>
                         </thead>
 
@@ -238,7 +287,7 @@
                             <tr>
                                 <td>0.08</td>
                                 <td>251</td>
-                                <td>Fastest tested stable setting</td>
+                                <td>Fastest stable setting in this comparison</td>
                             </tr>
 
                             <tr>
@@ -262,8 +311,8 @@
                 <p>
                     Increasing the learning rate therefore accelerated convergence only
                     up to a certain point. A learning rate of 0.08 reached the selected
-                    cost threshold in only 251 iterations compared with 2,031 iterations
-                    for 0.01.
+                    cost threshold in 251 iterations compared with 2,031 iterations
+                    for 0.01, requiring approximately 87.6% fewer iterations.
                 </p>
 
             </section>
@@ -274,9 +323,11 @@
                 <h2>Finding the Stability Boundary</h2>
 
                 <p>
-                    I then tested learning rates between 0.080 and 0.090 in increments
-                    of 0.001 to identify where gradient descent changed from convergence
-                    to divergence.
+                    The contrasting behaviour of learning rates 0.08 and 0.085
+                    in Figure 1 prompted a more detailed investigation. I tested
+                    learning rates between 0.080 and 0.090 in increments of
+                    0.001 to identify where gradient descent changed from
+                    convergence to divergence.
                 </p>
 
                 <div class="table-wrapper">
@@ -285,8 +336,8 @@
 
                         <thead>
                             <tr>
-                                <th>Learning Rate</th>
-                                <th>Behaviour</th>
+                                <th scope="col">Learning Rate</th>
+                                <th scope="col">Behaviour</th>
                             </tr>
                         </thead>
 
@@ -323,7 +374,7 @@
                             </tr>
 
                             <tr>
-                                <td>0.086 - 0.090</td>
+                                <td>0.086–0.090</td>
                                 <td>Diverges</td>
                             </tr>
 
@@ -335,15 +386,21 @@
 
                 <p>
                     The experiments revealed a sharp stability boundary between
-                    learning rates of 0.084 and 0.085. At 0.085 and above, each update
-                    overshot the minimum by a greater amount than the previous one,
-                    causing the cost to increase rather than decrease.
+                    learning rates of 0.084 and 0.085. At 0.085 and above,
+                    the parameter updates produced increasingly large oscillations,
+                    causing the cost to increase over successive iterations.
                 </p>
 
                 <p>
                     With a learning rate of 0.09, the cost reached trillions within
                     100 iterations and eventually overflowed to NaN. For this particular
                     dataset, the theoretical boundary is approximately 0.0845.
+                </p>
+
+                <p>
+                    The transition from convergence to divergence after such a small
+                    increase in learning rate demonstrated the sensitivity of gradient
+                    descent to hyperparameter selection.
                 </p>
 
             </section>
@@ -359,8 +416,8 @@
 
                         <thead>
                             <tr>
-                                <th>Observation</th>
-                                <th>What It Demonstrated</th>
+                                <th scope="col">Observation</th>
+                                <th scope="col">What It Demonstrated</th>
                             </tr>
                         </thead>
 
@@ -402,7 +459,8 @@
                                 <td>Data scaling</td>
                                 <td>
                                     A suitable learning rate depends on the scale of the
-                                    input data rather than being a universal constant.
+                                    input data and cannot be treated as a universal
+                                    constant.
                                 </td>
                             </tr>
 

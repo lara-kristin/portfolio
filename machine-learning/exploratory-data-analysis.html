@@ -53,7 +53,7 @@
         <div class="hero-inner">
 
             <p class="hero-label">
-                Machine Learning
+                Machine Learning · Unit 2
             </p>
 
             <h1>Exploratory Data Analysis</h1>
@@ -90,10 +90,12 @@
 
                 <h2>Analysis and Findings</h2>
 
+                <h3>Data Quality and Distribution</h3>
+
                 <p>
                     Initial inspection showed 398 observations and nine variables. Although
                     all columns initially appeared complete, the horsepower column contained
-                    six question-mark placeholders rather than numerical values. After
+                    six question-mark placeholders instead of numerical values. After
                     converting horsepower to a numerical variable, these values were
                     recognised as missing and the six affected rows were removed, leaving
                     392 observations.
@@ -101,24 +103,111 @@
 
                 <p>
                     Horsepower showed the strongest positive skewness at approximately 1.09,
-                    indicating a relatively small number of high-horsepower cars. The
-                    correlation analysis showed that fuel economy was strongly negatively
-                    associated with weight (-0.83), displacement (-0.81), cylinders (-0.78)
-                    and horsepower (-0.78). The scatter plots supported these relationships
-                    and also showed that newer cars in the dataset generally achieved higher
+                    indicating a relatively small number of high-horsepower cars.
+                </p>
+
+                <h3>Correlation Analysis</h3>
+
+                <p>
+                    As shown in Figure 1, fuel economy was strongly negatively associated
+                    with weight (−0.83), displacement (−0.81), cylinders (−0.78) and
+                    horsepower (−0.78). Heavier vehicles and those with larger engines
+                    generally achieved fewer miles per gallon.
+                </p>
+
+                <!-- Figure 1: Correlation Heatmap -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/exploratory-data-analysis/correlation-heatmap.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/exploratory-data-analysis/correlation-heatmap.png"
+                            alt="Correlation heatmap of the Auto MPG dataset showing strong negative correlations between fuel economy and vehicle weight, displacement, cylinders and horsepower."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 1. Pearson correlation heatmap of the numerical
+                        variables in the Auto MPG dataset.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    The heatmap also revealed strong positive correlations between
+                    several potential predictors, particularly cylinders and
+                    displacement (0.95), and displacement and weight (0.93).
+                    These relationships suggested that some variables contained
+                    overlapping information, which could complicate the
+                    interpretation of individual coefficients in a multiple
+                    regression model.
+                </p>
+
+                <h3>Visual Exploration of Relationships</h3>
+
+                <p>
+                    The scatter plot matrix in Figure 2 supported the relationships
+                    identified through the correlation analysis. It also showed
+                    that newer cars in the dataset generally achieved higher
                     miles per gallon.
                 </p>
 
+                <!-- Figure 2: Scatter Plot Matrix -->
+                <figure class="evidence-figure">
+
+                    <a
+                        class="evidence-link"
+                        href="images/exploratory-data-analysis/scatter-plot-matrix.png"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            class="evidence-image"
+                            src="images/exploratory-data-analysis/scatter-plot-matrix.png"
+                            alt="Scatter plot matrix showing the distributions and pairwise relationships between fuel economy, cylinders, displacement, horsepower, weight, acceleration and model year."
+                            loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Figure 2. Scatter plot matrix showing variable distributions
+                        and pairwise relationships in the Auto MPG dataset.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    The relationship between horsepower and fuel economy appeared
+                    curved, with fuel economy decreasing more sharply at lower
+                    horsepower values. This highlighted a limitation of Pearson's
+                    correlation coefficient, which summarises the strength and
+                    direction of a linear relationship but cannot fully describe
+                    its underlying shape.
+                </p>
+
+                <h3>Categorical Data Preparation</h3>
+
                 <p>
                     The analysis also highlighted the importance of treating categorical
-                    variables carefully. The numerical origin codes represented categories
-                    rather than quantities, meaning correlations involving those codes were
-                    not inherently meaningful. Car names were also unsuitable for direct
-                    numerical conversion because 301 different names occurred across 392
-                    observations. I therefore extracted vehicle brands, identified spelling
-                    variations and abbreviations, reduced 37 initial brand labels to 30
-                    cleaned categories, and created a separate numerical brand code while
-                    retaining the original label.
+                    variables carefully. Although the correlation heatmap included
+                    numerical origin codes, these represented categories rather than
+                    quantities. The resulting correlation coefficients therefore
+                    required careful interpretation.
+                </p>
+
+                <p>
+                    Car names were also unsuitable for direct numerical conversion
+                    because 301 different names occurred across 392 observations.
+                    I therefore extracted vehicle brands, identified spelling
+                    variations and abbreviations, reduced 37 initial brand labels
+                    to 30 cleaned categories, and created a separate numerical
+                    brand code while retaining the original label.
                 </p>
 
             </section>
