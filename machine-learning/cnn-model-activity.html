@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CNN Model Activity | Lara Koller</title>
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="site-name" href="../index.html">
+                Lara's E-Portfolio
+            </a>
+
+            <ul class="navigation-links">
+
+                <li>
+                    <a href="../about.html">
+                        About Me
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../intelligent-agents.html">
+                        Intelligent Agents
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../machine-learning.html" aria-current="page">
+                        Machine Learning
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="hero-label">
+                Machine Learning · Unit 9
+            </p>
+
+            <h1>CNN Model Activity</h1>
+
+            <p>
+                Object recognition with CIFAR-10 and the consequences of
+                errors in facial recognition.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <div class="content-wrapper">
+
+            <!-- Activity Overview -->
+            <section class="content-section">
+
+                <h2>Activity Overview</h2>
+
+                <p>
+                    When I changed the test image from index 16 to 10, the model
+                    labelled an aeroplane as a ship. I wanted to know how often
+                    it made that particular mistake. I compared five individual
+                    predictions with the confusion matrix for all 10,000 test images.
+                </p>
+
+            </section>
+
+            <!-- Model Architecture -->
+            <section class="content-section">
+
+                <h2>How the CNN Classified Images</h2>
+
+                <p>
+                    I ran the supplied convolutional neural network (CNN) on CIFAR-10.
+                    Each image contains 32 × 32 pixels and three colour channels.
+                    I scaled the pixel values to the range 0–1 and one-hot encoded
+                    the ten classes. I used 40,000 images for training, 10,000 for
+                    validation and 10,000 for testing.
+                </p>
+
+                <p>
+                    Each of the two convolutional layers used 32 filters of size
+                    4 × 4 with ReLU activation. After each layer, 2 × 2 max pooling
+                    retained the strongest activation in each window. The model
+                    flattened the resulting feature maps and passed them through
+                    a dense layer of 256 units. A softmax layer produced a score
+                    for each of the ten classes.
+                </p>
+
+                <p>
+                    To run the notebook in my environment, I replaced
+                    <code>model.predict_classes()</code> with
+                    <code>np.argmax(model.predict(x_test), axis=-1)</code>.
+                    This selects the highest-scoring class for each image.
+                </p>
+
+            </section>
+
+            <!-- Training and Validation -->
+            <section class="content-section">
+
+                <h2>Training and Validation</h2>
+
+                <p>
+                    Validation loss reached its lowest value at epoch 4. It then
+                    rose for two consecutive epochs, triggering early stopping.
+                    Over the same period, validation accuracy increased slightly.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Epoch</th>
+                                <th>Training accuracy</th>
+                                <th>Validation accuracy</th>
+                                <th>Validation loss</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>4</td>
+                                <td>66.93%</td>
+                                <td>62.88%</td>
+                                <td>1.067</td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td>70.49%</td>
+                                <td>63.16%</td>
+                                <td>1.085</td>
+                            </tr>
+
+                            <tr>
+                                <td>6</td>
+                                <td>73.70%</td>
+                                <td>63.50%</td>
+                                <td>1.127</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Accuracy counts correct labels, while cross-entropy also
+                    accounts for the probability assigned to the true class.
+                    A few increasingly confident mistakes could therefore raise
+                    loss even as accuracy improved. The notebook kept the final
+                    weights from epoch 6 and achieved
+                    <strong>63.82% test accuracy</strong>.
+                </p>
+
+            </section>
+
+            <!-- Individual Predictions -->
+            <section class="content-section">
+
+                <h2>Testing Individual Images</h2>
+
+                <p>
+                    I kept the same index for displaying the image, generating
+                    the prediction and checking the true label. The original dog
+                    and the cat were the two images the model classified correctly.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Test index</th>
+                                <th>Actual label</th>
+                                <th>Prediction</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>16</td>
+                                <td>Dog</td>
+                                <td>Dog</td>
+                                <td>Correct</td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td>Frog</td>
+                                <td>Deer</td>
+                                <td>Incorrect</td>
+                            </tr>
+
+                            <tr>
+                                <td>8</td>
+                                <td>Cat</td>
+                                <td>Cat</td>
+                                <td>Correct</td>
+                            </tr>
+
+                            <tr>
+                                <td>15</td>
+                                <td>Ship</td>
+                                <td>Cat</td>
+                                <td>Incorrect</td>
+                            </tr>
+
+                            <tr>
+                                <td>10</td>
+                                <td>Airplane</td>
+                                <td>Ship</td>
+                                <td>Incorrect</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Five examples were too few to estimate overall accuracy.
+                    They did give me specific errors to investigate.
+                </p>
+
+            </section>
+
+            <!-- Confusion Matrix -->
+            <section class="content-section">
+
+                <h2>What the Confusion Matrix Revealed</h2>
+
+                <p>
+                    Of 1,000 aeroplanes, the CNN labelled 109 as ships. In the
+                    reverse direction, it labelled 55 of 1,000 ships as aeroplanes.
+                    I would have missed that difference if I had only checked
+                    whether the prediction for image 10 was correct.
+                </p>
+
+                <p>
+                    The prediction for image 15 initially seemed harder to explain.
+                    The model labelled 52 ships and 303 dogs as cats. Precision
+                    for the cat class was just 0.39, meaning that only about 39%
+                    of images labelled as cats actually were cats.
+                </p>
+
+                <p>
+                    I wondered whether the model relied on background colours,
+                    such as the blue of sky or water. To test this, I would keep
+                    each object fixed, vary its background and compare the class
+                    scores across many images. The confusion matrix alone cannot
+                    tell me which visual features influenced a prediction.
+                </p>
+
+            </section>
+
+            <!-- Ethical and Social Implications -->
+            <section class="content-section">
+
+                <h2>Ethical and Social Implications of Facial Recognition</h2>
+
+                <p>
+                    Reading Wall (2019) made me reconsider what I would ask before
+                    deploying an image recognition system. With CIFAR-10, I could
+                    check a prediction against a label. In a police trial, a person
+                    may have to explain who they are because a system flagged them.
+                </p>
+
+                <p>
+                    Across six Metropolitan Police trials, researchers analysed
+                    42 alerts. Officers completed 22 identity checks, of which
+                    14 revealed incorrect matches and eight confirmed correct ones
+                    (Fussey and Murray, 2019). For me, the 14 incorrect stops
+                    show why it matters to examine what happens after an alert,
+                    including how an officer decides whether to act on it.
+                </p>
+
+                <p>
+                    Buolamwini and Gebru (2018) found the highest error rates for
+                    darker-skinned women in three commercial gender classification
+                    systems. Their study concerned gender classification. A police
+                    watchlist system performs a different task, so I would want
+                    separate evidence of how often it falsely matches people
+                    across demographic groups under actual operating conditions.
+                </p>
+
+                <p>
+                    Even a correct match raises questions about privacy. Can people
+                    move through public spaces anonymously? Who decides whose
+                    image goes on a watchlist, and how can someone challenge their
+                    inclusion? I believe suppliers share responsibility for foreseeable
+                    harms. I would expect independent oversight and a clear legal
+                    justification for scanning people in public.
+                </p>
+
+            </section>
+
+            <!-- Reflection -->
+            <section class="content-section">
+
+                <h2>Overall Reflection</h2>
+
+                <p>
+                    The most useful question I asked was what a predicted label
+                    actually told me. The CNN identified 642 of the 1,000 cats,
+                    yet most of its cat predictions were wrong. Before trusting
+                    an alert, I would now ask how often alerts prove correct,
+                    who bears the cost of a mistake and whether the intended
+                    benefit justifies using the system at all.
+                </p>
+
+            </section>
+
+            <!-- Evidence -->
+            <section class="content-section">
+
+                <h2>Evidence</h2>
+
+                <p>
+                    <a
+                        class="download-link"
+                        href="https://github.com/lara-kristin/portfolio/blob/custom-portfolio/machine-learning/notebooks/Unit_09_Ex1_CNN_Object_Recognition.ipynb"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open Completed CNN Object Recognition Notebook →
+                    </a>
+                </p>
+
+            </section>
+
+            <!-- References -->
+            <section class="content-section">
+
+                <h2>References</h2>
+
+                <p>
+                    Buolamwini, J. and Gebru, T. (2018)
+                    <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">
+                        ‘Gender Shades: Intersectional Accuracy Disparities
+                        in Commercial Gender Classification’</a>,
+                    <em>Proceedings of Machine Learning Research</em>,
+                    81, pp. 77–91.
+                </p>
+
+                <p>
+                    Fussey, P. and Murray, D. (2019)
+                    <a href="https://repository.essex.ac.uk/24946/1/London-Met-Police-Trial-of-Facial-Recognition-Tech-Report-2.pdf#page=70">
+                        <em>Independent Report on the London Metropolitan
+                        Police Service’s Trial of Live Facial Recognition
+                        Technology</em></a>.
+                    University of Essex, Table 4.4.
+                </p>
+
+                <p>
+                    Wall, M. (2019)
+                    <a href="https://www.bbc.com/news/business-48842750">
+                        ‘Biased and wrong? Facial recognition tech in the dock’</a>,
+                    <em>BBC News</em>, 8 July (Accessed: 21 December 2026).
+                </p>
+
+            </section>
+
+            <!-- Back Link -->
+            <p>
+                <a class="back-link" href="../machine-learning.html">
+                    ← Back to Machine Learning
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <p>© 2026 Lara Koller</p>
+
+            <p>MSc Artificial Intelligence · University of Essex</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
