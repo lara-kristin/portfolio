@@ -103,32 +103,126 @@
                 <h2>Task 1: Model Comparison in Practice</h2>
 
                 <p>
-                    The first task considered model selection in recommender systems,
-                    drawing on Rendle <em>et al.</em> (2020). The paper revisits the assumption
-                    that neural collaborative filtering should outperform conventional
-                    matrix factorisation because neural networks can learn more complex
-                    user-item interaction functions.
+                    The first task involved examining the performance of conventional
+                    machine learning and deep learning models across different
+                    application domains. Yu <em>et al.</em> (2024) investigate the
+                    effectiveness of these approaches in predicting supply chain
+                    distribution costs. I explored a comparable model selection
+                    problem within recommender systems by examining the research
+                    of Rendle <em>et al.</em> (2020).
                 </p>
 
                 <p>
-                    Matrix factorisation represents users and items using learned
+                    Recommender systems aim to identify and rank relevant items
+                    for individual users based on historical user-item interactions.
+                    Rendle <em>et al.</em> (2020) investigate how numerical
+                    representations of users and items, known as embeddings,
+                    can be combined to predict user preferences effectively.
+                </p>
+
+                <p>
+                    Matrix factorisation (MF) represents users and items using learned
                     embeddings and calculates affinity using a predefined dot product.
-                    Neural approaches such as multilayer perceptrons and Neural Matrix
-                    Factorisation instead attempt to learn the interaction function
-                    itself.
+                    Neural approaches such as multilayer perceptrons (MLPs) and
+                    Neural Matrix Factorisation (NeuMF) attempt to learn more
+                    complex interaction functions.
+                </p>
+
+                <h3>Comparing Model Performance</h3>
+
+                <p>
+                    Both studies establish quantitative comparisons between
+                    conventional machine learning and deep learning approaches.
+                    However, the evaluation metrics reflect the different
+                    objectives of their respective applications.
                 </p>
 
                 <p>
-                    Rendle <em>et al.</em> (2020) compare these approaches using a common
-                    experimental framework, including the same datasets, data splits,
-                    loss functions, negative sampling strategy and evaluation protocol.
-                    Recommendation performance is assessed using Hit Ratio at 10
-                    (HR@10) and Normalised Discounted Cumulative Gain at 10
-                    (NDCG@10), which evaluate whether relevant items are retrieved and
-                    how highly they are ranked.
+                    Yu <em>et al.</em> (2024) employ Root Mean Squared Error
+                    (RMSE) and the coefficient of determination (R²) to evaluate
+                    regression performance. Rendle <em>et al.</em> (2020) use
+                    Hit Ratio at 10 (HR@10) and Normalised Discounted Cumulative
+                    Gain at 10 (NDCG@10) to evaluate whether relevant items
+                    are retrieved and how highly they are ranked.
+                </p>
+
+                <p>
+                    Rendle <em>et al.</em> (2020) establish a comparable
+                    experimental framework by adopting the datasets, data splits,
+                    loss function, negative sampling strategy and evaluation
+                    protocol used in the original neural collaborative filtering
+                    study.
+                </p>
+
+                <p>
+                    The following results compare matrix factorisation with
+                    independently reproduced NeuMF results on MovieLens
+                    (Dacrema <em>et al.</em>, 2019, cited in
+                    Rendle <em>et al.</em>, 2020).
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="results-table">
+
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>HR@10</th>
+                                <th>NDCG@10</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Neural Matrix Factorisation (NeuMF)</td>
+                                <td>0.7093</td>
+                                <td>0.4349</td>
+                            </tr>
+
+                            <tr>
+                                <td>Matrix Factorisation (MF)</td>
+                                <td>0.7294</td>
+                                <td>0.4523</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    <em>Source: Rendle et al. (2020), Table 1.</em>
+                </p>
+
+                <p>
+                    While Yu <em>et al.</em> (2024) report superior predictive
+                    performance for deep learning in supply chain cost prediction,
+                    the results presented by Rendle <em>et al.</em> (2020)
+                    demonstrate that carefully optimised matrix factorisation
+                    can outperform more complex neural collaborative filtering
+                    approaches.
+                </p>
+
+                <p>
+                    I also identified a potential reporting inconsistency in
+                    Yu <em>et al.</em> (2024). Their reported test results
+                    (RMSE 0.528 and R² 0.953) appear in a table labelled as
+                    training data. Although this does not necessarily invalidate
+                    the reported CNN advantage, it highlights the importance
+                    of transparent experimental reporting when assessing
+                    generalisation performance.
                 </p>
 
                 <h3>Model Trade-offs</h3>
+
+                <p>
+                    Drawing on Rendle <em>et al.</em> (2020), I considered
+                    four factors that influence the suitability of conventional
+                    and neural recommendation models.
+                </p>
 
                 <div class="table-wrapper">
 
@@ -200,18 +294,36 @@
                 </div>
 
                 <p>
-                    My main conclusion was that additional model complexity should be
-                    justified by measurable benefits rather than assumed to be superior.
-                    A simpler model may be preferable when it provides comparable or
-                    better performance while requiring less data, computation and
-                    implementation complexity.
+                    The data requirements were particularly interesting.
+                    Rendle <em>et al.</em> (2020) demonstrate that accurately
+                    approximating a dot product using an MLP can require
+                    substantial training data and model capacity. Matrix
+                    factorisation avoids having to learn this similarity
+                    function, potentially making it more data-efficient.
                 </p>
 
                 <p>
-                    This also reinforced the importance of strong baselines and transparent
-                    experimental reporting. Model comparisons are meaningful only when
-                    differences in datasets, evaluation procedures and optimisation are
-                    controlled sufficiently to support a fair comparison.
+                    Although Rendle <em>et al.</em> (2020) do not directly
+                    evaluate interpretability, I would argue that the
+                    predefined mathematical operation in matrix factorisation
+                    offers greater transparency at the scoring-function level.
+                    However, interpreting the individual latent dimensions
+                    remains challenging in both approaches.
+                </p>
+
+                <p>
+                    My main conclusion was that additional model complexity
+                    should be justified by measurable benefits. A simpler
+                    model may be preferable when it provides comparable or
+                    better performance while requiring less data, computation
+                    and implementation complexity.
+                </p>
+
+                <p>
+                    This also reinforced the importance of strong baselines
+                    and transparent experimental reporting. The conclusions
+                    drawn from either study remain dependent on the evaluated
+                    datasets, architectures and experimental configurations.
                 </p>
 
             </section>
@@ -222,75 +334,147 @@
                 <h2>Task 2: Explainability and Trust</h2>
 
                 <p>
-                    The second task considered recommender systems from the perspective
-                    of an end user. Movie recommender systems automate the prediction of
-                    user-item affinity and the selection and ranking of content based on
-                    historical interactions.
+                    The second task considered recommender systems from the
+                    perspective of an end user. Movie recommender systems
+                    automate the prediction of user-item affinity and the
+                    selection and ranking of relevant content based on
+                    historical interactions
+                    (Rendle <em>et al.</em>, 2020).
                 </p>
 
                 <p>
-                    Although users retain the final decision about what to watch, the
-                    recommender influences that decision by determining which items
-                    receive visibility. Understanding why particular items are recommended
-                    can therefore support more informed and autonomous decision-making.
+                    Although users retain the final decision about what to
+                    watch, the recommender influences that decision by
+                    determining which items receive visibility. Understanding
+                    why particular items are recommended can therefore support
+                    more informed and autonomous decision-making.
                 </p>
 
                 <h3>Why Explainability Matters</h3>
 
                 <p>
-                    Explainability can support transparency, trustworthiness, user
-                    satisfaction and system debugging. Without meaningful explanations,
-                    users may struggle to determine whether recommendations genuinely
-                    reflect their preferences or primarily support commercial objectives,
-                    such as maximising engagement.
+                    Zhang and Chen (2020) identify explainability as important
+                    for transparency, trustworthiness, user satisfaction and
+                    system debugging. Without meaningful explanations, users
+                    may struggle to determine whether recommendations genuinely
+                    reflect their preferences or primarily support commercial
+                    objectives, such as maximising engagement.
                 </p>
 
                 <p>
-                    Explainability may also help developers identify problematic model
-                    behaviour, including the disproportionate promotion of popular
-                    content. However, an explanation should support informed judgement
-                    rather than simply persuade users to accept a recommendation.
+                    Explainability may also help developers identify problematic
+                    model behaviour, including the disproportionate promotion
+                    of popular content.
+                </p>
+
+                <p>
+                    Ribeiro <em>et al.</em> (2016) frame explanations as a
+                    means of assessing whether an individual prediction or
+                    a model's overall behaviour can be trusted. However,
+                    Zhang and Chen (2020) also identify persuasiveness as an
+                    objective of explainable recommendation.
+                </p>
+
+                <p>
+                    This distinction raised an important concern for me.
+                    An explanation could increase a user's willingness to
+                    accept a recommendation without providing sufficient
+                    evidence that the recommendation is reliable.
+                    Consequently, I would prioritise explanations that
+                    support informed judgement.
                 </p>
 
                 <h3>SHAP, LIME and User-Facing Explanations</h3>
 
                 <p>
-                    SHAP can attribute portions of an individual prediction to its input
-                    features, while LIME approximates a model locally using a simpler
-                    interpretable surrogate. Both techniques can provide insight into
-                    individual predictions, but their explanations need to be interpreted
-                    carefully.
+                    SHAP (SHapley Additive exPlanations) assigns feature
+                    contributions to individual predictions using principles
+                    derived from cooperative game theory
+                    (Lundberg and Lee, 2017).
                 </p>
 
                 <p>
-                    In embedding-based recommenders, latent dimensions do not necessarily
-                    correspond to concepts that are meaningful to users. Telling a user
-                    that a recommendation resulted from a particular latent dimension
-                    would therefore offer limited practical transparency.
+                    In a feature-aware movie recommender, SHAP could reveal
+                    how factors such as genre preferences or item popularity
+                    influence a recommendation score. However, methods such
+                    as KernelSHAP can be computationally expensive
+                    (Molnar, 2025), particularly when explaining predictions
+                    across large item catalogues.
                 </p>
 
                 <p>
-                    More useful user-facing explanations could instead highlight relevant
-                    previously watched movies or meaningful characteristics such as shared
-                    genres or themes, provided that these explanations faithfully reflect
-                    the actual behaviour of the model.
+                    A further limitation is that feature contributions
+                    describe how a model arrived at a prediction. They
+                    cannot establish the underlying causes of a user's
+                    preferences.
+                </p>
+
+                <p>
+                    LIME (Local Interpretable Model-agnostic Explanations)
+                    approximates individual predictions by fitting an
+                    interpretable surrogate model to perturbed inputs around
+                    the prediction being investigated
+                    (Ribeiro <em>et al.</em>, 2016).
+                </p>
+
+                <p>
+                    Although this can make individual predictions easier
+                    to inspect, local fidelity does not guarantee that the
+                    explanation represents the model's overall behaviour.
+                </p>
+
+                <p>
+                    A particular challenge for embedding-based recommenders,
+                    such as those investigated by Rendle <em>et al.</em>
+                    (2020), is that latent dimensions do not necessarily
+                    correspond to concepts that are meaningful to users.
+                    Telling a user that a recommendation resulted from a
+                    particular latent dimension would therefore offer
+                    limited practical transparency.
+                </p>
+
+                <p>
+                    More useful user-facing explanations could highlight
+                    relevant previously watched movies or meaningful
+                    characteristics such as shared genres or themes
+                    (Zhang and Chen, 2020), provided that these explanations
+                    faithfully reflect the actual behaviour of the model.
                 </p>
 
                 <h3>Development Team Perspective</h3>
 
                 <p>
-                    From a product-owner perspective, I would treat explainability as a
-                    system requirement alongside predictive performance. This would
-                    involve working with data scientists to evaluate explanation fidelity
-                    and possible biases, while collaborating with UX designers to make
-                    explanations understandable and actionable for users.
+                    From a product-owner perspective, I would establish
+                    explainability as a system requirement alongside predictive
+                    performance. This would involve working with data
+                    scientists to evaluate explanation fidelity and investigate
+                    potential biases, while collaborating with UX designers
+                    to make explanations understandable and actionable
+                    for users.
                 </p>
 
                 <p>
-                    I would prioritise justified trust rather than simply increasing
-                    recommendation acceptance. Explainability may improve transparency,
-                    but it cannot by itself guarantee fairness, reliability or responsible
-                    deployment.
+                    Where the service falls within the scope of Article 27
+                    of the EU Digital Services Act, I would also ensure that
+                    the platform's terms and conditions explain the main
+                    parameters of its recommender systems in accessible
+                    language, together with any options available to users
+                    to influence those parameters
+                    (Regulation (EU) 2022/2065, art. 27).
+                </p>
+
+                <p>
+                    Drawing on Zhang and Chen (2020), I would evaluate
+                    explanations from both algorithmic and user perspectives,
+                    considering their fidelity, comprehensibility and impact
+                    on decision-making.
+                </p>
+
+                <p>
+                    I would prioritise justified trust over increased
+                    recommendation acceptance. Explainability may improve
+                    transparency, but it cannot by itself guarantee fairness,
+                    reliability or responsible deployment.
                 </p>
 
             </section>
@@ -301,24 +485,27 @@
                 <h2>Task 3: Building a Recommender System</h2>
 
                 <p>
-                    The final task implemented a collaborative-filtering recommender
-                    system using the MovieLens 100K dataset. The dataset contained
-                    100,000 ratings from 943 users across 1,682 movies.
+                    The final task implemented a collaborative-filtering
+                    recommender system using the MovieLens 100K dataset.
+                    The dataset contained 100,000 ratings from 943 users
+                    across 1,682 movies.
                 </p>
 
                 <p>
-                    The user-item matrix was highly sparse, with a sparsity of 0.937,
-                    meaning that approximately 93.7% of all possible user-movie rating
-                    combinations were absent. This illustrates one of the central
-                    challenges of recommender-system data: most users interact with only
-                    a very small proportion of the available catalogue.
+                    The user-item matrix was highly sparse, with a sparsity
+                    of 0.937, meaning that approximately 93.7% of all possible
+                    user-movie rating combinations were absent. This illustrates
+                    one of the central challenges of recommender-system data:
+                    most users interact with only a very small proportion
+                    of the available catalogue.
                 </p>
 
                 <p>
-                    The data was split chronologically into 80,000 training observations,
-                    10,000 validation observations and 10,000 test observations. Using a
-                    time-aware split avoided allowing the model to learn from interactions
-                    that occurred after the observations on which it was evaluated.
+                    The data was split chronologically into 80,000 training
+                    observations, 10,000 validation observations and 10,000
+                    test observations. Using a time-aware split avoided
+                    allowing the model to learn from interactions that
+                    occurred after the observations on which it was evaluated.
                 </p>
 
             </section>
@@ -329,11 +516,12 @@
                 <h2>Baselines and Matrix Factorisation</h2>
 
                 <p>
-                    Two simple baselines were evaluated before training matrix
-                    factorisation. The first predicted the global mean rating for every
-                    observation. The second incorporated user and item biases to account
-                    for differences in how generously individual users rate and how
-                    highly particular movies are rated overall.
+                    Two simple baselines were evaluated before training
+                    matrix factorisation. The first predicted the global
+                    mean rating for every observation. The second incorporated
+                    user and item biases to account for differences in how
+                    generously individual users rate and how highly particular
+                    movies are rated overall.
                 </p>
 
                 <div class="table-wrapper">
@@ -375,17 +563,22 @@
                 </div>
 
                 <p>
-                    The bias baseline substantially improved on the global mean model,
-                    demonstrating that user and item tendencies explain an important part
-                    of rating behaviour.
+                    The bias baseline substantially improved on the global
+                    mean model, demonstrating that user and item tendencies
+                    explain an important part of rating behaviour.
                 </p>
 
                 <p>
-                    Matrix factorisation achieved a test RMSE of approximately 1.040 and
-                    MAE of 0.836, only slightly outperforming the bias model. This was an
-                    important result because it showed that adding latent factors and
-                    substantially more model complexity produced only a small improvement
-                    over a much simpler baseline.
+                    Matrix factorisation achieved a test RMSE of approximately
+                    1.040 and MAE of 0.836, only slightly outperforming the
+                    bias model. Adding latent factors reduced RMSE by just
+                    0.005 compared with the considerably simpler bias baseline.
+                </p>
+
+                <p>
+                    This finding reinforced my earlier observations from
+                    Task 1 regarding the importance of evaluating additional
+                    model complexity against strong baselines.
                 </p>
 
             </section>
@@ -396,14 +589,14 @@
                 <h2>Training Diagnostics and Overfitting</h2>
 
                 <p>
-                    Comparing training and validation error revealed clear signs of
-                    overfitting. Training RMSE decreased continuously from 0.955 after
-                    the first epoch to 0.546 after 30 epochs.
+                    Comparing training and validation error revealed clear
+                    signs of overfitting. Training RMSE decreased continuously
+                    from 0.955 after the first epoch to 0.546 after 30 epochs.
                 </p>
 
                 <p>
-                    Validation RMSE, however, reached its lowest value at approximately
-                    epoch 5 before gradually increasing again.
+                    Validation RMSE, however, reached its lowest value at
+                    approximately epoch 5 before gradually increasing again.
                 </p>
 
                 <div class="table-wrapper">
@@ -457,10 +650,11 @@
                 </div>
 
                 <p>
-                    The model therefore became increasingly successful at reproducing
-                    the training data while its performance on unseen validation data
-                    deteriorated. Early stopping at approximately five epochs would
-                    likely have produced a better generalising model.
+                    The model therefore became increasingly successful at
+                    reproducing the training data while its performance on
+                    unseen validation data deteriorated. Early stopping at
+                    approximately five epochs would likely have produced
+                    a better generalising model.
                 </p>
 
             </section>
@@ -471,10 +665,11 @@
                 <h2>Ranking Performance</h2>
 
                 <p>
-                    Rating-prediction error does not fully describe whether a recommender
-                    is useful. A recommendation system must also place relevant items near
-                    the top of the recommendation list, so the model was evaluated using
-                    ranking metrics at K = 10.
+                    Rating-prediction error does not fully describe whether
+                    a recommender is useful. A recommendation system must
+                    also place relevant items near the top of the recommendation
+                    list, so the model was evaluated using ranking metrics
+                    at K = 10.
                 </p>
 
                 <div class="table-wrapper">
@@ -522,10 +717,27 @@
                 </div>
 
                 <p>
-                    Item coverage was approximately 14.6%, meaning that only a relatively
-                    small proportion of the full catalogue appeared in the evaluated
-                    recommendations. This raised the question of whether the model was
-                    repeatedly favouring a comparatively narrow group of popular movies.
+                    A Precision@10 of 0.142 indicates that, on average,
+                    approximately 1.42 of the ten recommended movies were
+                    classified as relevant under the evaluation criteria.
+                    Recall@10 of 0.051 indicates that the recommendation
+                    lists retrieved only a small proportion of the relevant
+                    items available for each evaluated user.
+                </p>
+
+                <p>
+                    Item coverage was approximately 14.6%, meaning that only
+                    a relatively small proportion of the full catalogue appeared
+                    in the evaluated recommendations. This raised the question
+                    of whether the model was repeatedly favouring a comparatively
+                    narrow group of popular movies.
+                </p>
+
+                <p>
+                    A further limitation was that the ranking evaluation
+                    included only 153 of the dataset's 943 users. I would
+                    therefore be cautious about generalising these findings
+                    to the entire user population.
                 </p>
 
             </section>
@@ -536,8 +748,8 @@
                 <h2>Cold-Start and Popularity Diagnostics</h2>
 
                 <p>
-                    Performance differed substantially depending on how much historical
-                    information was available for a user.
+                    Performance differed substantially depending on how much
+                    historical information was available for a user.
                 </p>
 
                 <div class="table-wrapper">
@@ -570,17 +782,26 @@
                 </div>
 
                 <p>
-                    The considerably higher error for cold users demonstrated the
-                    cold-start problem: when a user has supplied only a few ratings, the
-                    model has insufficient information from which to learn a stable
-                    preference representation.
+                    The considerably higher error for cold users demonstrated
+                    the cold-start problem. When a user has supplied only a
+                    few ratings, the model has insufficient information from
+                    which to learn a stable preference representation.
                 </p>
 
                 <p>
-                    The recommended movies also had an average training-set popularity
-                    of approximately 160 ratings and a median of 148 ratings. Combined
-                    with the relatively low item coverage, this suggested that popular
-                    items were strongly represented in the recommendation lists.
+                    The recommended movies also had an average training-set
+                    popularity of approximately 160 ratings and a median of
+                    148 ratings. Combined with the relatively low item coverage,
+                    this suggested that popular items were strongly represented
+                    in the recommendation lists.
+                </p>
+
+                <p>
+                    From a user perspective, this could limit opportunities
+                    to discover less familiar content. To investigate popularity
+                    bias more systematically, I would compare the popularity
+                    distribution of recommended items with that of the full
+                    catalogue and individual users' historical preferences.
                 </p>
 
             </section>
@@ -592,22 +813,24 @@
 
                 <p>
                     Matrix factorisation does not naturally expose human-readable
-                    features such as genre or director. Its predictions are constructed
-                    from user bias, item bias and interactions between latent user and
-                    movie vectors.
+                    features such as genre or director. Its predictions are
+                    constructed from user bias, item bias and interactions
+                    between latent user and movie vectors.
                 </p>
 
                 <p>
                     To make these predictions more inspectable, a Ridge regression
                     surrogate model was trained to reproduce the matrix-factorisation
-                    outputs. The surrogate achieved an RMSE of approximately 0.0027
-                    against the original model, indicating very high fidelity for the
-                    sampled predictions.
+                    outputs. The surrogate achieved an RMSE of approximately
+                    0.0027 against the original model, indicating very high
+                    fidelity for the sampled predictions.
                 </p>
 
                 <p>
-                    SHAP was then applied to this surrogate to examine the contribution
-                    of user bias, item bias and the latent interaction terms.
+                    SHAP was then applied to this surrogate to examine the
+                    contribution of user bias, item bias and the latent interaction
+                    terms, applying the feature attribution principles discussed
+                    by Lundberg and Lee (2017).
                 </p>
 
                 <div class="table-wrapper">
@@ -616,7 +839,7 @@
 
                         <thead>
                             <tr>
-                                <th></th>
+                                <th>Feature</th>
                                 <th>Star Wars (1977)</th>
                                 <th>Children of the Corn: The Gathering (1996)</th>
                             </tr>
@@ -655,41 +878,43 @@
                 </div>
 
                 <p>
-                    For user 90, the model predicted approximately 4.46 stars for
-                    <em>Star Wars</em>. The explanation was dominated by a positive item
-                    bias of around +0.75, while the user's rating tendency contributed
-                    approximately +0.16.
+                    For user 90, the model predicted approximately 4.46 stars
+                    for <em>Star Wars</em>. The explanation was dominated by
+                    a positive item bias of around +0.75, while the user's
+                    rating tendency contributed approximately +0.16.
                 </p>
 
                 <p>
-                    The model's lowest prediction for the same user was approximately
-                    1.74 stars for <em>Children of the Corn: The Gathering</em>. This
-                    prediction was dominated by a large negative item bias of around
-                    -1.80.
+                    The model's lowest prediction for the same user was
+                    approximately 1.74 stars for
+                    <em>Children of the Corn: The Gathering</em>.
+                    This prediction was dominated by a large negative item
+                    bias of around -1.80.
                 </p>
 
                 <p>
-                    The comparison was revealing because the personalised latent
-                    interactions contributed relatively little in both cases. The
-                    recommendations appeared to be driven heavily by general movie
-                    popularity and user rating tendency rather than strongly personalised
-                    preferences.
+                    The comparison was revealing because the personalised
+                    latent interactions contributed relatively little in
+                    both cases. The predictions appeared to be driven heavily
+                    by general movie rating tendencies and the user's
+                    individual rating behaviour.
                 </p>
 
                 <p>
-                    There was also an important uncertainty issue. The negative item bias
-                    for <em>Children of the Corn: The Gathering</em> was based on only
-                    17 training ratings, compared with 473 for <em>Star Wars</em>, yet
-                    the point predictions themselves did not communicate this difference
-                    in evidence.
+                    There was also an important uncertainty issue. The
+                    negative item bias for
+                    <em>Children of the Corn: The Gathering</em> was based
+                    on only 17 training ratings, compared with 473 for
+                    <em>Star Wars</em>, yet the point predictions themselves
+                    did not communicate this difference in evidence.
                 </p>
 
                 <p>
-                    Finally, rerunning an example with a newer SHAP version changed the
-                    exact attribution values for the same prediction. This reinforced
-                    that explanation methods and their implementation details should also
-                    be treated as part of the analytical pipeline rather than as an
-                    unquestionable description of model behaviour.
+                    Finally, rerunning an example with a newer SHAP version
+                    changed the exact attribution values for the same
+                    prediction. This reinforced the importance of documenting
+                    software versions and implementation details when
+                    interpreting and reproducing explanations.
                 </p>
 
             </section>
@@ -700,36 +925,67 @@
                 <h2>Overall Reflection</h2>
 
                 <p>
-                    The three tasks changed how I think about recommender-system quality.
-                    Initially, it is easy to treat recommendation as a prediction problem
-                    and focus on improving metrics such as RMSE. The practical exercise
-                    showed that this is only one part of the problem.
+                    The three tasks changed how I think about recommender-system
+                    quality. Initially, I approached recommendation primarily
+                    as a prediction problem and focused on improving metrics
+                    such as RMSE. The practical exercise demonstrated the
+                    limitations of this approach.
                 </p>
 
                 <p>
-                    The matrix-factorisation model achieved only a small improvement over
-                    the much simpler bias baseline and began to overfit after only a few
-                    epochs. Ranking evaluation then revealed limited catalogue coverage,
-                    while the cold-start analysis showed considerably worse performance
-                    for users with little interaction history.
+                    The matrix-factorisation model achieved only a small
+                    improvement over the much simpler bias baseline and began
+                    to overfit after only a few epochs. These findings
+                    reinforced the importance of establishing strong baselines
+                    before introducing additional model complexity, as
+                    discussed by Rendle <em>et al.</em> (2020).
                 </p>
 
                 <p>
-                    The SHAP investigation was particularly useful because it connected
-                    the practical model back to the earlier discussion of explainability.
-                    Although the explanation was highly faithful to the model's arithmetic,
-                    much of the prediction was explained by item and user biases, while
-                    the latent interactions responsible for personalisation remained
-                    difficult to interpret in meaningful human terms.
+                    Ranking evaluation then revealed limited catalogue
+                    coverage, while the cold-start analysis showed considerably
+                    worse performance for users with little interaction
+                    history. This made me question whether an improvement
+                    in aggregate prediction accuracy would necessarily
+                    translate into a better experience for individual users.
                 </p>
 
                 <p>
-                    Overall, I learned that choosing a recommender system requires
-                    balancing predictive accuracy, ranking quality, computational
-                    requirements, available data, generalisation, fairness and
-                    explainability. A more complex model is not automatically a better
-                    model, and a technically accurate explanation is not automatically
-                    useful to an end user.
+                    The SHAP investigation was particularly useful because
+                    it connected the practical model back to the earlier
+                    discussion of explainability. Although the surrogate
+                    reproduced the original model's predictions with high
+                    fidelity, much of the prediction was explained by item
+                    and user biases, while the latent interactions responsible
+                    for personalisation remained difficult to interpret in
+                    meaningful human terms.
+                </p>
+
+                <p>
+                    This distinction between technical fidelity and practical
+                    usefulness is something I would consider when developing
+                    future machine learning applications. An explanation
+                    that accurately represents a model's calculations may
+                    still provide limited value to the person making a
+                    decision.
+                </p>
+
+                <p>
+                    In future recommender-system projects, I would evaluate
+                    predictive accuracy alongside ranking quality, catalogue
+                    coverage, performance across different user groups and
+                    the usefulness of explanations. I would also introduce
+                    early stopping, investigate popularity bias and consider
+                    how uncertainty could be communicated to users.
+                </p>
+
+                <p>
+                    Overall, I learned that choosing a recommender system
+                    requires balancing predictive performance, computational
+                    requirements, available data, generalisation, fairness
+                    and explainability. The suitability of a model ultimately
+                    depends on the application and the needs of the people
+                    affected by its recommendations.
                 </p>
 
             </section>
@@ -757,38 +1013,83 @@
                 <h2>References</h2>
 
                 <p>
-                    Lundberg, S. M. and Lee, S.-I. (2017) 'A unified approach to
-                    interpreting model predictions', <em>Advances in Neural Information
-                    Processing Systems 30</em>.
+                    Lundberg, S. M. and Lee, S.-I. (2017) ‘A unified approach to
+                    interpreting model predictions’,
+                    <em>Advances in Neural Information Processing Systems 30
+                    (NIPS 2017)</em>, Long Beach, CA, 4-9 December 2017.
+                    Red Hook, NY: Curran Associates. pp. 4765-4774.
+                    Available at:
+                    <a href="https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html"
+                       target="_blank"
+                       rel="noopener noreferrer">https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html</a>
+                    (Accessed: 7 December 2026).
                 </p>
 
                 <p>
-                    Molnar, C. (2025) <em>Interpretable Machine Learning: A Guide for
-                    Making Black Box Models Explainable</em>. 3rd edn.
+                    Molnar, C. (2025)
+                    <em>Interpretable machine learning: a guide for making black
+                    box models explainable</em>. 3rd edn. Available at:
+                    <a href="https://christophm.github.io/interpretable-ml-book/"
+                       target="_blank"
+                       rel="noopener noreferrer">https://christophm.github.io/interpretable-ml-book/</a>
+                    (Accessed: 7 December 2026).
                 </p>
 
                 <p>
-                    Rendle, S. <em>et al.</em> (2020) 'Neural collaborative filtering vs.
-                    matrix factorization revisited', <em>arXiv</em>, arXiv:2005.09683.
+                    Regulation (EU) 2022/2065 of the European Parliament and of
+                    the Council of 19 October 2022 on a Single Market for Digital
+                    Services and amending Directive 2000/31/EC (Digital Services Act).
+                    <em>Official Journal of the European Union</em> L 277,
+                    27 October 2022, pp. 1-102. Available at:
+                    <a href="https://eur-lex.europa.eu/eli/reg/2022/2065"
+                       target="_blank"
+                       rel="noopener noreferrer">https://eur-lex.europa.eu/eli/reg/2022/2065</a>
+                    (Accessed: 7 December 2026).
                 </p>
 
                 <p>
-                    Ribeiro, M. T., Singh, S. and Guestrin, C. (2016) '"Why should I
-                    trust you?": Explaining the predictions of any classifier',
-                    <em>Proceedings of the 22nd ACM SIGKDD International Conference
-                    on Knowledge Discovery and Data Mining</em>, pp. 1135-1144.
+                    Rendle, S. <em>et al.</em> (2020) ‘Neural collaborative
+                    filtering vs. matrix factorization revisited’,
+                    <em>arXiv preprint</em> arXiv:2005.09683.
+                    Available at:
+                    <a href="https://doi.org/10.48550/arXiv.2005.09683"
+                       target="_blank"
+                       rel="noopener noreferrer">https://doi.org/10.48550/arXiv.2005.09683</a>
                 </p>
 
                 <p>
-                    Yu, X. <em>et al.</em> (2024) 'Comparison of deep and conventional machine
-                    learning models for prediction of one supply chain management
-                    distribution cost', <em>Scientific Reports</em>, 14, 24195.
+                    Ribeiro, M. T., Singh, S. and Guestrin, C. (2016)
+                    ‘“Why should I trust you?”: Explaining the predictions
+                    of any classifier’,
+                    <em>Proceedings of the 22nd ACM SIGKDD International
+                    Conference on Knowledge Discovery and Data Mining</em>,
+                    San Francisco, CA, 13-17 August 2016.
+                    New York: Association for Computing Machinery.
+                    pp. 1135-1144. Available at:
+                    <a href="https://doi.org/10.1145/2939672.2939778"
+                       target="_blank"
+                       rel="noopener noreferrer">https://doi.org/10.1145/2939672.2939778</a>
                 </p>
 
                 <p>
-                    Zhang, Y. and Chen, X. (2020) 'Explainable recommendation:
-                    a survey and new perspectives', <em>Foundations and Trends in
-                    Information Retrieval</em>, 14(1), pp. 1-101.
+                    Yu, X. <em>et al.</em> (2024) ‘Comparison of deep and
+                    conventional machine learning models for prediction of
+                    one supply chain management distribution cost’,
+                    <em>Scientific Reports</em>, 14, article 24195.
+                    Available at:
+                    <a href="https://doi.org/10.1038/s41598-024-75114-9"
+                       target="_blank"
+                       rel="noopener noreferrer">https://doi.org/10.1038/s41598-024-75114-9</a>
+                </p>
+
+                <p>
+                    Zhang, Y. and Chen, X. (2020) ‘Explainable recommendation:
+                    a survey and new perspectives’,
+                    <em>Foundations and Trends in Information Retrieval</em>,
+                    14(1), pp. 1-101. Available at:
+                    <a href="https://doi.org/10.1561/1500000066"
+                       target="_blank"
+                       rel="noopener noreferrer">https://doi.org/10.1561/1500000066</a>
                 </p>
 
             </section>
